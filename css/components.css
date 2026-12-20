@@ -1,0 +1,318 @@
+/* Componenti riutilizzabili: icone, pulsanti, card, carosello, filtri. */
+.icona {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+/* Pulsanti */
+.pulsante {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid transparent;
+  border-radius: var(--raggio-s);
+  background: var(--pulsante);
+  color: var(--su-pulsante);
+  font-size: var(--testo-s);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transizione), border-color var(--transizione);
+}
+
+.pulsante:hover { background: var(--pulsante-hover); }
+
+.pulsante.secondario {
+  background: transparent;
+  border-color: var(--bordo-controlli);
+  color: var(--testo);
+}
+
+.pulsante.secondario:hover { background: var(--superficie); border-color: var(--accento-forte); }
+
+.pulsante.discreto,
+.pulsante.solo-icona { background: transparent; color: var(--testo); }
+
+.pulsante.discreto { padding-inline: 0.75rem; font-weight: 500; }
+.pulsante.discreto:hover,
+.pulsante.discreto[aria-expanded="true"],
+.pulsante.solo-icona:hover { background: var(--superficie); }
+
+.pulsante.solo-icona { width: 2.75rem; padding: 0; }
+
+.azioni { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* Pulsante tema: mostra l'icona del tema a cui si passa. */
+.per-chiaro { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  .per-chiaro { display: block; }
+  .per-scuro { display: none; }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  .per-chiaro { display: block; }
+  .per-scuro { display: none; }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  .per-chiaro { display: none; }
+  .per-scuro { display: block; }
+}
+
+/* Immagini e segnaposto: hanno le stesse proporzioni, quindi si scambiano senza toccare il layout. */
+.media {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--raggio-s);
+}
+
+.media.quadra { aspect-ratio: 4 / 3; }
+
+.segnaposto {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: color-mix(in oklab, var(--superficie), var(--bordo) 55%);
+  color: var(--testo);
+  font: var(--testo-xs) / 1.4 var(--font-mono);
+  text-align: center;
+}
+
+/* Collegamenti alle sezioni nella Home */
+.sezioni a {
+  display: grid;
+  align-content: end;
+  gap: 0.25rem;
+  height: 100%;
+  min-height: 8.5rem;
+  padding: 1.25rem;
+  border-radius: var(--raggio);
+  background: var(--superficie);
+  color: var(--testo);
+  text-decoration: none;
+  transition: background-color var(--transizione);
+}
+
+.sezioni a:hover { background: color-mix(in oklab, var(--superficie), var(--accento) 16%); }
+.sezioni strong { font-size: var(--testo-l); font-weight: 650; line-height: 1.25; }
+.sezioni span { color: var(--testo-secondario); font-size: var(--testo-s); line-height: 1.45; }
+.sezioni a:hover span { color: var(--testo); }
+
+.sezioni .principale {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 12.5rem;
+  background: var(--bosco);
+  color: var(--su-bosco);
+}
+
+/* Anelli di un tronco: richiamo discreto alla palette "Forest". */
+.sezioni .principale::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -12rem;
+  right: -8rem;
+  width: 21rem;
+  aspect-ratio: 1.12;
+  rotate: -14deg;
+  border-radius: 48% 52% 55% 45% / 52% 46% 54% 48%;
+  border: 1.5px solid rgb(237 240 232 / 0.16);
+  box-shadow:
+    inset 0 0 0 1.4rem var(--bosco), inset 0 0 0 1.5rem rgb(237 240 232 / 0.16),
+    inset 0 0 0 3.1rem var(--bosco), inset 0 0 0 3.25rem #f08a5b,
+    inset 0 0 0 4.4rem var(--bosco), inset 0 0 0 4.5rem rgb(237 240 232 / 0.16),
+    inset 0 0 0 6.2rem var(--bosco), inset 0 0 0 6.3rem rgb(237 240 232 / 0.16);
+}
+@media (min-width: 44rem) {
+  .sezioni .principale::before { top: -9rem; right: -6rem; }
+}
+
+.sezioni .principale:hover { --bosco: var(--bosco-hover); background: var(--bosco); }
+.sezioni .principale strong { font-size: var(--titolo-2); letter-spacing: -0.02em; }
+.sezioni .principale span,
+.sezioni .principale:hover span { color: var(--su-bosco-secondario); }
+
+.sezioni .bassa { min-height: 0; }
+
+/* Carosello */
+.carosello-testa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: var(--spazio-3);
+}
+
+.carosello-frecce { display: flex; gap: 0.5rem; }
+
+.carosello-pista {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: var(--raggio);
+}
+
+.diapositiva {
+  flex: 0 0 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  scroll-snap-align: center;
+  display: grid;
+  gap: var(--spazio-3);
+  padding: 1.25rem;
+  border-radius: var(--raggio);
+  background: var(--superficie);
+}
+
+.diapositiva .testo { align-content: center; justify-items: start; }
+
+.carosello-punti { display: flex; justify-content: center; margin-top: 0.75rem; }
+
+.carosello-punti button {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.carosello-punti button::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 1rem;
+  background: var(--bordo-controlli);
+  transition: width var(--transizione), background-color var(--transizione);
+}
+
+.carosello-punti button[aria-current="true"]::before { width: 1.5rem; background: var(--accento); }
+
+@media (min-width: 44rem) {
+  .diapositiva { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: var(--spazio-4); padding: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carosello-pista { scroll-behavior: smooth; }
+}
+
+/* Card */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spazio-3);
+  padding: 1rem 1rem 1.25rem;
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+}
+
+.card-testo { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding-inline: 0.25rem; }
+.card h2 { font-size: var(--titolo-3); }
+.card-testo .azioni { margin-top: auto; padding-top: 0.5rem; }
+.dettaglio { color: var(--testo-secondario); font-size: var(--testo-s); }
+
+.tag {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  list-style: none;
+}
+
+.tag li {
+  padding: 0.1875rem 0.5rem;
+  border-radius: 6px;
+  background: var(--superficie);
+  font: var(--testo-xs) / 1.5 var(--font-mono);
+}
+
+/* Elenchi */
+.elenco { display: grid; gap: 0.5rem; max-width: 65ch; padding-left: 1.25rem; }
+.elenco li::marker { color: var(--accento); }
+
+.dati { display: grid; gap: var(--spazio-2); }
+.dati dt { color: var(--testo-secondario); font-size: var(--testo-s); }
+.dati dd { font-weight: 500; line-height: 1.5; }
+
+.righe { border-top: 1px solid var(--bordo); }
+.righe > div { display: grid; gap: 0.125rem 2rem; padding-block: 1rem; border-bottom: 1px solid var(--bordo); }
+.righe dt { font-weight: 600; }
+.righe dd { color: var(--testo-secondario); }
+
+@media (min-width: 44rem) {
+  .righe > div { grid-template-columns: 14rem 1fr auto; }
+}
+
+/* Curriculum */
+.cv {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spazio-3);
+  padding: 1.5rem;
+  border-radius: var(--raggio);
+  background: var(--superficie);
+}
+
+.cv > .icona { width: 2.75rem; height: 2.75rem; stroke-width: 1.5; color: var(--accento-forte); }
+.cv > div:not(.azioni) { flex: 1 1 16rem; }
+.cv .pulsante.secondario:hover { background: var(--sfondo); }
+
+/* Filtri */
+.filtri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1.25rem 2.5rem;
+  margin-bottom: var(--spazio-3);
+}
+
+.filtri fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.filtri legend,
+.filtri label[for] { display: block; padding: 0; margin-bottom: 0.5rem; color: var(--testo-secondario); font-size: var(--testo-s); }
+.scelte { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.scelte label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--bordo-controlli);
+  border-radius: var(--raggio-s);
+  font-size: var(--testo-s);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--transizione);
+}
+
+.scelte label:hover { background: var(--superficie); }
+.scelte label:has(:checked) { background: var(--pulsante); border-color: var(--pulsante); color: var(--su-pulsante); }
+.scelte label:has(:focus-visible) { outline: 3px solid var(--accento-forte); outline-offset: 3px; }
+
+.filtri select {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--bordo-controlli);
+  border-radius: var(--raggio-s);
+  background: var(--sfondo);
+  font-size: var(--testo-s);
+}
+
+.stato { margin-bottom: var(--spazio-2); color: var(--testo-secondario); font-size: var(--testo-s); }

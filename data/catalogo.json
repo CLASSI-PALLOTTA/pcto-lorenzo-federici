@@ -1,0 +1,467 @@
+{
+  "contatti": {
+    "telefono": "+39 351 855 7079",
+    "email": "federicilorenzo.it@gmail.com"
+  },
+  "evidenza": [
+    {
+      "titolo": "FSL a i-LABS",
+      "testo": "In un laboratorio tecnologico di Jesi ho sviluppato un gioco per browser, un gestionale web, una caccia al tesoro elettronica e un bot Telegram.",
+      "collegamento": { "testo": "Leggi di i-LABS", "url": "esperienze.html#fsl" },
+      "immagine": { "src": "img/experiences/ilabs-laboratorio.webp", "alt": "Il laboratorio di i-LABS Industry, con postazioni di lavoro e macchinari", "etichetta": "", "larghezza": 1600, "altezza": 1000 }
+    },
+    {
+      "titolo": "Erasmus a Dublino",
+      "testo": "Con l'Erasmus ho affiancato i ragazzi dei campi estivi WhizzKids mentre imparavano HTML, CSS e Python. In inglese.",
+      "collegamento": { "testo": "Leggi dell'Erasmus", "url": "esperienze.html#erasmus" },
+      "immagine": { "src": "img/experiences/dublino-centro.webp", "alt": "Una strada di Dublino con la torre dell'orologio in mattoni rossi", "etichetta": "", "larghezza": 1600, "altezza": 1000 }
+    }
+  ],
+  "progetti": [
+    {
+      "id": "roomtone",
+      "titolo": "Roomtone",
+      "descrizione": "App Android che registra su Last.fm i vinili, i CD e le cassette ascoltati sullo stereo di casa.",
+      "contesto": "Personale",
+      "anno": "2026",
+      "autori": "Lorenzo Federici",
+      "tecnologie": ["Kotlin", "Jetpack Compose", "Android"],
+      "repo": "https://github.com/DerefDev/roomtone",
+      "link": { "testo": "Sito dell'app", "url": "https://derefdev.github.io/roomtone/" },
+      "immagine": { "src": "img/projects/roomtone-in-riproduzione.webp", "alt": "Roomtone mostra copertina, titolo, artista e album del brano in riproduzione", "etichetta": "", "larghezza": 1440, "altezza": 900 },
+      "galleria": [
+        { "src": "img/projects/roomtone-testo-canzone.webp", "alt": "Codice QR che porta al testo della canzone", "etichetta": "", "larghezza": 1440, "altezza": 900 },
+        { "src": "img/projects/roomtone-in-ascolto.webp", "alt": "Roomtone in attesa del prossimo brano", "etichetta": "", "larghezza": 1440, "altezza": 900 }
+      ],
+      "introduzione": "I servizi di streaming segnano da soli su Last.fm quello che ascolti. Un giradischi no. Roomtone risolve il problema con un telefono Android lasciato vicino alle casse.",
+      "funzioni": [
+        "Mostra copertina, titolo, artista e album del brano in riproduzione.",
+        "Invia a Last.fm solo gli ascolti validi e tiene in bozza quelli dubbi, da controllare a mano.",
+        "Usa la collezione Discogs dell'utente per copertine, album e titoli.",
+        "Conserva gli ascolti sul telefono e li invia quando torna la connessione."
+      ],
+      "approfondimenti": [
+        {
+          "titolo": "Chi riconosce la musica",
+          "testo": "Il riconoscimento non è mio: lo fa Shazam, installato sullo stesso telefono. Roomtone legge le sue notifiche e da quelle ricostruisce quale brano sta suonando e da quanto tempo."
+        },
+        {
+          "titolo": "Quando un ascolto conta",
+          "testo": "L'app confronta il tempo ascoltato con la durata del brano. Scarta i brani fino a 30 secondi e gli ascolti troppo brevi. Se la durata non si trova, l'ascolto resta una bozza."
+        },
+        {
+          "titolo": "Codice verificabile",
+          "testo": "La logica che valuta gli ascolti è scritta in Kotlin puro, separata da Android. Così si può controllare con test automatici, senza un telefono collegato."
+        },
+        {
+          "titolo": "A che punto è",
+          "testo": "Roomtone è ancora in sviluppo e finora è stata provata su un solo telefono."
+        }
+      ]
+    },
+    {
+      "id": "gestionale",
+      "titolo": "Gestionale personale",
+      "descrizione": "Applicazione web per tenere sotto controllo conti, spese, abbonamenti e buste paga.",
+      "contesto": "FSL",
+      "anno": "2026",
+      "autori": "Lorenzo Federici e Giovanni Fabrizi",
+      "tecnologie": ["TypeScript", "Next.js", "React", "Supabase", "PostgreSQL"],
+      "repo": "https://github.com/DerefDev/gestionale",
+      "immagine": { "src": "img/projects/gestionale-finanza.webp", "alt": "Pagina Finanza con i grafici di entrate, uscite e andamento del saldo", "etichetta": "", "larghezza": 1440, "altezza": 900 },
+      "galleria": [
+        { "src": "img/projects/gestionale-abbonamenti.webp", "alt": "Pagina Abbonamenti con due abbonamenti e la data del prossimo addebito", "etichetta": "", "larghezza": 1440, "altezza": 900 }
+      ],
+      "introduzione": "Un'applicazione per la gestione delle finanze personali, sviluppata con Giovanni Fabrizi durante il secondo periodo di FSL a i-LABS. Funziona su computer e telefono e si può installare come un'app.",
+      "funzioni": [
+        "Gestisce conti, movimenti e trasferimenti, con grafici per categoria.",
+        "Importa gli estratti conto da Excel, CSV, PDF o immagine.",
+        "Addebita gli abbonamenti in automatico, con un controllo ogni notte.",
+        "Legge le buste paga e tiene il conto di ferie e permessi."
+      ],
+      "approfondimenti": [
+        {
+          "titolo": "La logica sta nel database",
+          "testo": "Non c'è un server scritto apposta. Le operazioni delicate, come annullare una busta paga o addebitare gli abbonamenti, sono funzioni PostgreSQL: o riescono per intero, o non cambiano nulla."
+        },
+        {
+          "titolo": "Ognuno vede solo i propri dati",
+          "testo": "Le regole di Row Level Security fanno controllare al database chi è il proprietario di ogni riga. Un altro utente non può leggerla, nemmeno modificando il codice della pagina."
+        },
+        {
+          "titolo": "I documenti restano nel browser",
+          "testo": "Il testo di buste paga ed estratti conto viene riconosciuto direttamente sul dispositivo, con Tesseract.js. I file non vengono inviati a servizi esterni per la lettura."
+        }
+      ]
+    },
+    {
+      "id": "sgrunfrunner",
+      "titolo": "SgrunfRunner",
+      "descrizione": "Gioco di corsa infinita per browser, realizzato per Sarnano Comix 2026, con due ambientazioni.",
+      "contesto": "FSL",
+      "anno": "2026",
+      "autori": "Lorenzo Federici e Giovanni Fabrizi",
+      "tecnologie": ["JavaScript", "HTML", "CSS", "Supabase"],
+      "repo": "https://github.com/DerefDev/SgrunfRunner",
+      "link": { "testo": "Gioca nel browser", "url": "https://derefdev.github.io/SgrunfRunner" },
+      "immagine": { "src": "img/projects/sgrunfrunner-fantasy.webp", "alt": "Modalità Fantasy: il cinghiale Sgrunf salta nel bosco mentre arriva un masso", "etichetta": "", "larghezza": 1440, "altezza": 900 },
+      "galleria": [
+        { "src": "img/projects/sgrunfrunner-cyberpunk.webp", "alt": "Modalità Cyberpunk: Sgrunf salta un barile in una città notturna", "etichetta": "", "larghezza": 1440, "altezza": 900 }
+      ],
+      "introduzione": "Il personaggio corre da solo, il giocatore deve saltare gli ostacoli e resistere il più a lungo possibile. L'ho realizzato con Giovanni Fabrizi durante il primo periodo di FSL a i-LABS.",
+      "funzioni": [
+        "Due modalità, Fantasy e Cyberpunk, con grafica, musica e ostacoli diversi.",
+        "Nella modalità Fantasy compare un boss che lancia proiettili.",
+        "Si gioca da tastiera o toccando lo schermo.",
+        "Classifica online e record personale per chi accede nella modalità Fantasy."
+      ],
+      "approfondimenti": [
+        {
+          "titolo": "Un ciclo che si ripete",
+          "testo": "A ogni fotogramma il gioco aggiorna posizioni e collisioni, poi ridisegna la scena su un elemento canvas. Non usa motori grafici: è tutto JavaScript."
+        },
+        {
+          "titolo": "Parametri in un solo punto",
+          "testo": "Nella modalità Fantasy velocità, salti e comportamento del boss sono raccolti in un unico blocco di configurazione. Si può cambiare la difficoltà senza toccare la logica."
+        },
+        {
+          "titolo": "Grafica di terzi",
+          "testo": "Parte degli sfondi deriva da raccolte di altri autori: Warped City di Ansimuz, Night City di Stext25 e Ancient Forest di Sismodyn."
+        }
+      ]
+    },
+    {
+      "id": "sarnano-quest",
+      "titolo": "Sarnano Comix Quest",
+      "descrizione": "Bracciali elettronici per una caccia al tesoro a Sarnano Comix, che trasformano in gioco il segnale radio degli stand.",
+      "contesto": "FSL",
+      "anno": "2026",
+      "autori": "Lorenzo Federici e Giovanni Fabrizi",
+      "tecnologie": ["C++", "ESP32", "ESP-NOW", "PlatformIO", "M5Unified"],
+      "repo": "https://github.com/DerefDev/m5stick-espnow-decrypt",
+      "immagine": { "src": "img/projects/sarnano-quest-messaggio.webp", "alt": "Il display del bracciale mostra un messaggio decifrato a metà, con la barra del segnale a livello medio", "etichetta": "", "larghezza": 1440, "altezza": 900 },
+      "galleria": [
+        { "src": "img/projects/sarnano-quest-bomba.webp", "alt": "Missione della bomba: il bracciale segnala pericolo e la vita scende all'81%", "etichetta": "", "larghezza": 1440, "altezza": 900 },
+        { "src": "img/projects/sarnano-quest-codice.webp", "alt": "Missione della bomba: inserimento del codice di disinnesco a quattro cifre", "etichetta": "", "larghezza": 1440, "altezza": 900 }
+      ],
+      "introduzione": "Una caccia al tesoro elettronica pensata per Sarnano Comix. Ogni giocatore indossa un bracciale M5StickC che ascolta i segnali radio degli stand: più si avvicina, più la missione va avanti. L'ho sviluppato con Giovanni Fabrizi durante l'FSL a i-LABS.",
+      "funzioni": [
+        "Stima la distanza da ogni stand in base alla potenza del segnale radio (RSSI).",
+        "Missione \"Messaggio dallo spazio\": il testo si decifra man mano che ci si avvicina.",
+        "Missione \"Bomba radioattiva\": trovare la valigetta, inserire il codice e disinnescarla prima che la vita finisca.",
+        "Timer di gioco da 60 minuti, punteggio e vibrazione sempre più frequente vicino al pericolo."
+      ],
+      "approfondimenti": [
+        {
+          "titolo": "Niente Internet, solo radio",
+          "testo": "Bracciali e stand comunicano con ESP-NOW, un protocollo che manda pacchetti direttamente da un ESP32 all'altro, senza access point né connessione a Internet. Gli stand trasmettono un piccolo messaggio ogni 200 millisecondi; i bracciali ascoltano e tengono tutta la logica di gioco."
+        },
+        {
+          "titolo": "Dal segnale alla distanza",
+          "testo": "Il segnale radio non è stabile: cambia con l'ambiente, gli ostacoli e la posizione delle persone. Il bracciale lo filtra per renderlo più regolare e lo divide in cinque fasce di vicinanza, da \"nessun segnale\" a \"meno di due metri\". Qui il comportamento del programma dipende dal mondo fisico, ed è la cosa che più lo distingue da un'applicazione normale."
+        },
+        {
+          "titolo": "La missione della bomba",
+          "testo": "È la più articolata: coordina il bracciale con lo stand della valigetta, che ha un sensore magnetico sul coperchio e un pulsante. Il giocatore apre la valigetta, inserisce il codice con i tasti del bracciale, preme il pulsante e la richiude entro dieci secondi. Se ci mette troppo, la vita arriva a zero e la bomba esplode."
+        },
+        {
+          "titolo": "Cosa ho imparato",
+          "testo": "Abbiamo lavorato in C++ con PlatformIO e le librerie M5Unified e M5GFX. Mi sono avvicinato ai sistemi embedded e all'Internet of Things: gestire dispositivi reali, far comunicare più microcontrollori e organizzare un sistema fatto di parti che devono funzionare insieme."
+        },
+        {
+          "titolo": "A che punto è",
+          "testo": "Il progetto non è terminato. Il nostro compito era lo studio iniziale e le prime prove: ci spostavamo nel laboratorio con il bracciale per vedere come il messaggio si decifrava al variare della distanza dallo stand. Da lì siamo arrivati a far funzionare le missioni del messaggio e della bomba, con timer, punteggio e vibrazione. Restano da sviluppare altre missioni e la classifica, e le soglie del segnale vanno ancora calibrate sul campo."
+        }
+      ]
+    },
+    {
+      "id": "ultron-bot",
+      "titolo": "iLabs Ultron",
+      "descrizione": "Bot Telegram in uso a i-LABS Industry: ogni giorno assegna a rotazione le mansioni d'ufficio tra i dipendenti.",
+      "contesto": "FSL",
+      "anno": "2026",
+      "autori": "Lorenzo Federici e Giovanni Fabrizi",
+      "tecnologie": ["Python", "python-telegram-bot", "pandas", "Telegram Bot API"],
+      "repo": "https://github.com/DerefDev/ilabs-ultron-bot",
+      "immagine": { "src": "img/projects/ultron-bot-stato.webp", "alt": "Chat Telegram con il bot: il comando /stato mostra, per ogni mansione, chi resta nel giro e l'ultimo estratto", "etichetta": "", "larghezza": 833, "altezza": 521 },
+      "introduzione": "Chi porta fuori la spazzatura oggi? Chi controlla la posta? Con Giovanni Fabrizi, durante l'FSL a i-LABS, ho realizzato un bot Telegram che risponde ogni pomeriggio a queste domande, estraendo a rotazione chi si occupa di ogni mansione d'ufficio. Oggi i dipendenti di i-LABS Industry lo usano per dividersi le mansioni.",
+      "funzioni": [
+        "Ogni pomeriggio estrae chi si occupa di spazzatura, posta, sala riunioni, carta igienica e acqua.",
+        "Invia l'estrazione a tutti gli iscritti su Telegram.",
+        "Ricorda quale rifiuto esporre il giorno dopo, secondo il calendario della raccolta.",
+        "Con /stato mostra chi resta nel giro di ogni mansione."
+      ],
+      "approfondimenti": [
+        {
+          "titolo": "In uso ogni giorno",
+          "testo": "Il bot non è rimasto un esercizio: gira sul server di i-LABS Industry e i dipendenti lo usano per dividersi le mansioni. Una schedulazione sul server lo avvia una volta al giorno e le estrazioni arrivano a tutti su Telegram, senza che nessuno debba ricordarsene."
+        },
+        {
+          "titolo": "Estrazioni eque",
+          "testo": "Ogni mansione ha il suo giro. Il bot estrae a caso tra chi non è ancora stato scelto, esclude l'ultimo estratto e chi ha già una mansione quel giorno. Quando tutti hanno fatto il loro turno, il giro riparte da capo. Con pochissimi iscritti la regola sull'ultimo estratto si allenta, ma nessuno riceve mai due mansioni nello stesso giorno."
+        },
+        {
+          "titolo": "Tre programmi, nessun database",
+          "testo": "Il sistema è diviso in tre script Python: uno resta sempre attivo e risponde ai comandi su Telegram, gli altri due partono a orari fissi e inviano le estrazioni. Non c'è un database: lo stato è salvato in piccoli file CSV e di testo, riletti a ogni operazione, così i tre programmi restano coerenti anche se girano in momenti diversi."
+        },
+        {
+          "titolo": "Calendario e festivi",
+          "testo": "Il calendario della raccolta porta a porta è in un file CSV. Il messaggio dice cosa esporre il giorno dopo, e il venerdì anche per il lunedì. Nei weekend e nei festivi italiani il bot non invia nulla, e ogni lunedì di dicembre ricorda di aggiornare il calendario per l'anno nuovo."
+        },
+        {
+          "titolo": "Utenti e sicurezza",
+          "testo": "Per iscriversi serve una password. Il primo iscritto diventa amministratore e può rimuovere utenti, passare il ruolo a un altro e mandare messaggi a tutti o a una persona sola. Token e password stanno in un file separato, escluso dal repository."
+        },
+        {
+          "titolo": "Documentazione",
+          "testo": "Abbiamo scritto due manuali: uno per l'amministratore, con comandi, configurazione del bot e messa in produzione, e uno per gli utenti, dall'installazione di Telegram all'uso quotidiano."
+        }
+      ]
+    },
+    {
+      "id": "cheesechase",
+      "titolo": "CheeseChase",
+      "descrizione": "Videogioco per Windows: prepari panini in un food truck, servi i clienti e stai attento alla polizia.",
+      "contesto": "Scuola",
+      "anno": "2025",
+      "autori": "Lorenzo Federici e Michele Animobono",
+      "tecnologie": ["C#", "Windows Forms"],
+      "repo": "https://github.com/DerefDev/CheeseChase",
+      "immagine": { "src": "img/projects/cheesechase-cliente.webp", "alt": "Un cliente ordina un panino con carne e formaggio davanti al bancone del food truck", "etichetta": "", "larghezza": 1443, "altezza": 857 },
+      "introduzione": "Il gioco dell'anno della 3AM, sviluppato in coppia con Michele Animobono. Il giocatore gestisce un food truck e cerca di guadagnare il più possibile prima di finire le vite.",
+      "funzioni": [
+        "Ordini casuali, da comporre con gli ingredienti giusti.",
+        "Carne da cuocere sulla griglia, con i suoi tempi.",
+        "Clienti che si arrabbiano se aspettano e, quando se ne vanno, fanno perdere una vita.",
+        "Polizia da evitare chiudendo la serranda in tempo."
+      ],
+      "approfondimenti": [
+        {
+          "titolo": "Più cose nello stesso momento",
+          "testo": "Mentre la carne cuoce, i clienti continuano ad arrivare. La cottura usa un'attesa asincrona, così la finestra non si blocca."
+        },
+        {
+          "titolo": "Clienti con uno stato",
+          "testo": "Ogni cliente può essere assente, in attesa o arrabbiato. Il passaggio da uno stato all'altro dipende dal tempo trascorso."
+        }
+      ]
+    }
+  ],
+  "attivita": [
+    {
+      "id": "scout",
+      "titolo": "Scoutismo",
+      "ruolo": "",
+      "periodo": "In corso",
+      "luogo": "Gruppo scout Jesi 6",
+      "descrizione": "Un percorso di crescita personale e di comunità, in cui imparo a conoscermi, a impegnarmi e a mettermi al servizio degli altri.",
+      "valori": ["Consapevolezza", "Comunità", "Impegno", "Servizio"],
+      "immagine": { "src": "img/activities/scout.webp", "alt": "Un gruppo di scout con gli zaini cammina su un sentiero nel bosco", "etichetta": "", "larghezza": 1600, "altezza": 1000 },
+      "link": [
+        { "testo": "Instagram del clan", "url": "https://www.instagram.com/clan_jesi6" }
+      ],
+      "introduzione": "Per me lo scoutismo è molto più di un'attività extrascolastica. È un percorso che mi aiuta a capire chi sono, a crescere insieme agli altri e a lasciare qualcosa di buono dove passo.",
+      "punti": [
+        "Cresco un passo alla volta, imparando a scegliere e a rispondere delle mie scelte.",
+        "Vivo in una comunità in cui ci si confronta e ognuno fa la sua parte.",
+        "Mi impegno per migliorare me stesso e quello che ho intorno.",
+        "Metto tempo e capacità al servizio degli altri."
+      ],
+      "approfondimenti": [
+        {
+          "titolo": "Conoscersi e crescere",
+          "testo": "Lo scoutismo mi fa crescere per gradi. Negli anni ho imparato a prendere iniziativa, a organizzarmi, ad affrontare situazioni nuove e ad accettare le conseguenze delle mie decisioni. Crescere però non significa soltanto acquisire competenze: significa anche conoscersi, riconoscere i propri limiti e trovare il coraggio di mettersi in gioco."
+        },
+        {
+          "titolo": "Essere autonomi, ma non da soli",
+          "testo": "Essere autonomi non vuol dire semplicemente cavarsela da soli. Vuol dire accorgersi di cosa serve, mettersi a disposizione e contribuire senza aspettare che siano gli altri a dirti cosa fare. Anche un contributo piccolo può fare la differenza."
+        },
+        {
+          "titolo": "Una comunità in cui confrontarsi",
+          "testo": "Negli scout si condividono momenti belli, difficoltà, soddisfazioni e discussioni, anche con persone molto diverse da me. Si impara ad ascoltare e a trovare un equilibrio tra le proprie esigenze e quelle degli altri. Quello che si costruisce insieme vale più della somma dei singoli contributi, e si cresce anche grazie a chi ci accompagna."
+        },
+        {
+          "titolo": "Fermarsi a riflettere",
+          "testo": "Ci sono momenti in cui ragioniamo insieme sulle nostre scelte, sul rapporto con gli altri e sul futuro. Non sempre abbiamo le stesse idee, ed è proprio questo che mi aiuta a mettermi in discussione. Durante le uscite e i campi ci si allontana dalle abitudini e si impara a contare sugli altri e sulle proprie capacità. È lì che temi come l'identità, o l'influenza che le persone hanno su di noi, diventano concreti."
+        },
+        {
+          "titolo": "Riconoscere i propri pregiudizi",
+          "testo": "Stare con persone diverse mi ha fatto capire che tutti abbiamo dei pregiudizi, anche quando pensiamo di non averne. Spesso nascono da quello che non conosciamo: ci facciamo un'idea di qualcuno prima ancora di averci parlato. Lo scoutismo mi spinge a fare il contrario, cioè ad avvicinarmi, ascoltare e conoscere prima di giudicare. Riconoscere un pregiudizio non è piacevole, ma è il primo passo per superarlo. È anche grazie a questo che mi sono avvicinato al mondo della disabilità, prima in piscina e poi con il Baskin."
+        },
+        {
+          "titolo": "L'impegno per migliorare",
+          "testo": "Esserci fisicamente non basta. Bisogna interessarsi, collaborare, mantenere gli impegni presi e portare a termine i propri compiti, perché quello che faccio ha conseguenze su tutto il gruppo. Non serve essere sempre pronti o non sbagliare mai: serve la disponibilità a imparare e a riprovarci. Vale per migliorare me stesso e per migliorare i luoghi che vivo."
+        },
+        {
+          "titolo": "Da partecipante a responsabile",
+          "testo": "Con il tempo il mio rapporto con lo scoutismo è cambiato. Prima vivevo esperienze organizzate da altri, poi ho iniziato a proporre idee e a prepararle insieme agli altri. Solo allora ho capito quanto lavoro ci sia dietro attività che da partecipante davo per scontate."
+        },
+        {
+          "titolo": "Aiutare e servire",
+          "testo": "Aiutare e servire sembrano la stessa cosa, ma per me c'è una differenza importante. Chi aiuta parte da una posizione più alta e cerca di sollevare qualcuno che sta più in basso. Chi serve, invece, si mette allo stesso livello dell'altra persona. Non la guarda dall'alto: le sta accanto, la ascolta e fa la strada insieme a lei. È questo il significato che do al servizio: offrire tempo e capacità da pari a pari, senza sentirsi superiori e senza aspettarsi qualcosa in cambio."
+        },
+        {
+          "titolo": "Cosa ne guadagna la comunità",
+          "testo": "Quando ci si mette allo stesso livello, il rapporto va in entrambe le direzioni: chi riceve il servizio trova qualcuno al proprio fianco, chi lo offre impara a guardare oltre sé stesso. Ne guadagna tutta la comunità, perché le persone si fidano di più l'una dell'altra e chi si è sentito accolto è più portato a fare lo stesso con altri. Per me è il modo più concreto di lasciare qualcosa di positivo nei gruppi di cui faccio parte."
+        }
+      ]
+    },
+    {
+      "id": "piscina",
+      "titolo": "Volontariato in piscina",
+      "ruolo": "Istruttore di nuoto volontario",
+      "periodo": "Novembre 2025 – luglio 2026",
+      "luogo": "Piscina comunale Grazia Bocchini, Jesi",
+      "descrizione": "Ogni sabato pomeriggio ho affiancato in piscina persone con disabilità intellettive e relazionali.",
+      "valori": ["Ascolto", "Pazienza", "Adattabilità", "Inclusione"],
+      "immagine": { "src": "img/activities/piscina.webp", "alt": "La vasca della piscina comunale Grazia Bocchini di Jesi", "etichetta": "", "larghezza": 1600, "altezza": 1000 },
+      "introduzione": "Per nove mesi ho fatto volontariato in un'attività sportiva per persone con disabilità intellettive e relazionali. Il nuoto era il punto di partenza, ma contava soprattutto che ognuno si sentisse accolto.",
+      "punti": [
+        "Affiancavo i partecipanti negli esercizi e li aiutavo a sentirsi coinvolti.",
+        "Adattavo il modo di comunicare e le richieste a ogni persona.",
+        "Mi coordinavo con gli altri istruttori e volontari, scambiando osservazioni su come andavano le attività."
+      ],
+      "approfondimenti": [
+        {
+          "titolo": "Perché l'ho scelta",
+          "testo": "È stata un'esperienza di servizio del mio primo anno di clan scout. Volevo avvicinarmi alla disabilità, una realtà che conoscevo poco, e mettermi alla prova in un contesto lontano da quelli a cui ero abituato."
+        },
+        {
+          "titolo": "I pregiudizi che avevo",
+          "testo": "Prima di iniziare avevo dei pregiudizi, e non me ne rendevo conto. Conoscendo poco la disabilità, tenevo una certa distanza. Stare a contatto ogni settimana con persone con disabilità mi ha costretto a guardare in faccia quelle idee. Ho smesso di vedere prima la disabilità e poi la persona: ho conosciuto persone con un nome, un carattere e un modo proprio di stare in acqua e con gli altri."
+        },
+        {
+          "titolo": "Come si svolgeva",
+          "testo": "Eravamo quattro istruttori per tre gruppi. Ho seguito soprattutto il gruppo base e a volte gli intermedi: da bordo vasca indicavo gli esercizi, davo correzioni semplici e controllavo la sicurezza. La piscina però era anche un luogo di incontro, in cui ognuno doveva sentirsi accolto, seguito e libero di partecipare secondo le proprie possibilità."
+        },
+        {
+          "titolo": "Trovare il modo giusto di comunicare",
+          "testo": "Siamo abituati a stare con persone che hanno abitudini simili alle nostre. Qui ogni partecipante aveva tempi, esigenze e modi di comunicare propri, quindi non esisteva un comportamento valido per tutti. Ho imparato a osservare, a cogliere i piccoli segnali e a non aspettarmi sempre una risposta immediata o fatta di parole."
+        },
+        {
+          "titolo": "Pazienza e adattabilità",
+          "testo": "Non sempre le attività andavano come previsto, e seguire un programma rigido spesso non era possibile. Bisognava cambiare approccio sul momento e restare calmi nei momenti di agitazione. Ho imparato a essere fermo senza essere duro."
+        },
+        {
+          "titolo": "Stare accanto senza sostituirsi",
+          "testo": "La parte più difficile era capire quando intervenire e quando lasciare spazio. Servire qualcuno non significa fare le cose al suo posto né guardarlo dall'alto: significa mettersi al suo livello, accompagnarlo e sostenerlo senza togliergli la possibilità di farcela da solo."
+        },
+        {
+          "titolo": "Il lavoro con gli altri istruttori",
+          "testo": "Ci confrontavamo, condividevamo le osservazioni e ci organizzavamo in base alle esigenze dei partecipanti. Ognuno portava le proprie capacità e la propria esperienza. La responsabilità non si fermava al proprio compito, perché riguardava il benessere delle persone che seguivamo."
+        },
+        {
+          "titolo": "Un rapporto che va nei due sensi",
+          "testo": "Di solito si pensa al volontariato come a qualcosa che si offre. È vero, ma mentre cercavo di dare una mano ho imparato molto anch'io e ho messo in discussione alcune mie abitudini. I risultati non sempre si vedono o si misurano: a volte conta un esercizio finito insieme, ricordarsi un nome o dedicare un po' di attenzione a qualcuno."
+        },
+        {
+          "titolo": "Cosa mi è rimasto",
+          "testo": "La distanza che tenevo prima, oggi non c'è più. Ho capito che le differenze non sono un ostacolo e che una comunità è davvero tale quando ciascuno può trovare il proprio spazio e sentirsi parte di qualcosa."
+        }
+      ]
+    },
+    {
+      "id": "calcio",
+      "titolo": "Calcio",
+      "ruolo": "Giocatore nelle giovanili",
+      "periodo": "Circa dieci anni, concluso",
+      "luogo": "Aurora Jesi",
+      "descrizione": "Ho giocato per circa dieci anni nelle giovanili dell'Aurora Jesi, crescendo insieme alla squadra.",
+      "valori": ["Squadra", "Costanza", "Fiducia"],
+      "immagine": { "src": "img/activities/calcio.webp", "alt": "Le squadre allineate a centrocampo prima di una partita", "etichetta": "", "larghezza": 1440, "altezza": 900 },
+      "link": [
+        { "testo": "Instagram dell'Aurora Calcio", "url": "https://www.instagram.com/asd_auroracalcio1955" }
+      ],
+      "introduzione": "Il calcio mi ha accompagnato per circa dieci anni, in una parte importante della mia crescita. Ho smesso, ma quello che ho imparato in squadra mi serve ancora.",
+      "punti": [
+        "Mi allenavo e giocavo con le giovanili dell'Aurora Jesi.",
+        "Ho imparato a ricoprire un ruolo e a fidarmi di chi ricopriva gli altri.",
+        "Ho affrontato vittorie, sconfitte e periodi in cui i risultati non arrivavano."
+      ],
+      "approfondimenti": [
+        {
+          "titolo": "Dieci anni con la stessa maglia",
+          "testo": "Ho giocato nelle giovanili dell'Aurora Jesi per circa dieci anni, durante una parte importante della mia crescita. Non erano soltanto allenamenti e partite: era un modo per condividere esperienze con altre persone e sentirmi parte di un gruppo."
+        },
+        {
+          "titolo": "Giocare per la squadra",
+          "testo": "In campo non si può pensare solo a sé stessi. Ognuno ha un ruolo, ma il risultato dipende da tutti. Collaborare significa fidarsi dei compagni, comunicare, adattarsi e accettare di non essere sempre protagonisti. A volte tocca prendersi una responsabilità, altre volte sostenere un compagno e mettere da parte il proprio interesse."
+        },
+        {
+          "titolo": "Impegno e costanza",
+          "testo": "Gli allenamenti chiedono presenza, disciplina e voglia di migliorarsi, anche quando i risultati non arrivano subito o si attraversa un periodo meno positivo. Ho imparato a continuare a lavorare anche quando era più difficile vederne l'utilità."
+        },
+        {
+          "titolo": "Sbagliare e ripartire",
+          "testo": "Nello sport gli errori fanno parte del percorso e le cose non vanno sempre come ci si aspetta. Bisogna accettarlo, capire cosa non ha funzionato e ripartire. È un'abitudine che mi serve anche lontano dal campo."
+        },
+        {
+          "titolo": "Vincere, perdere, confrontarsi",
+          "testo": "Il calcio mi ha insegnato a vivere la competizione: confrontarmi con gli altri, cercare di superare i miei limiti, gestire sia le vittorie sia le sconfitte. Il risultato conta, ma contano anche la strada fatta insieme e i rapporti costruiti nel frattempo."
+        },
+        {
+          "titolo": "Dal calcio al Baskin",
+          "testo": "A un certo punto ho deciso di smettere, ma il legame con lo sport di squadra è rimasto. Proprio la mancanza di quell'ambiente e di quel senso di appartenenza mi ha portato al Baskin, dove ho ritrovato in un contesto diverso quello che mi piaceva del calcio."
+        },
+        {
+          "titolo": "Cosa mi è rimasto",
+          "testo": "Guardando indietro, il calcio mi ha lasciato molto soprattutto dal punto di vista umano. Collaborazione, fiducia, costanza e senso di appartenenza vanno oltre il campo da gioco, e li ritrovo nelle altre attività e nei rapporti con le persone."
+        }
+      ]
+    },
+    {
+      "id": "baskin",
+      "titolo": "Baskin",
+      "ruolo": "Giocatore",
+      "periodo": "Dal 2026, in corso",
+      "luogo": "Orange, Pallacanestro Jesi New Baskin",
+      "descrizione": "Uno sport di squadra ispirato alla pallacanestro, in cui persone con abilità diverse giocano insieme.",
+      "valori": ["Inclusione", "Collaborazione", "Mettersi in gioco"],
+      "immagine": { "src": "img/activities/baskin.webp", "alt": "Foto di gruppo della squadra di Baskin in palestra, con i cappelli di Babbo Natale", "etichetta": "", "larghezza": 1600, "altezza": 1000 },
+      "link": [
+        { "testo": "Instagram degli Orange", "url": "https://www.instagram.com/orange.juice_baskin" },
+        { "testo": "Instagram della società", "url": "https://www.instagram.com/pjnewbaskin" }
+      ],
+      "introduzione": "Ho iniziato nel 2026, dopo gli anni di calcio, perché volevo tornare a far parte di una squadra. Ho trovato uno sport che conoscevo poco e un modo diverso di giocare.",
+      "punti": [
+        "Mi alleno e gioco in una squadra che unisce persone con capacità diverse.",
+        "Sto imparando regole e ruoli di una disciplina per me nuova.",
+        "Conosco i compagni e imparo a valorizzare quello che ognuno sa fare."
+      ],
+      "approfondimenti": [
+        {
+          "titolo": "Perché ho iniziato",
+          "testo": "Dopo circa dieci anni di calcio avevo smesso, ma mi mancava uno sport di squadra: gli allenamenti, le partite, un gruppo con cui condividerli. Il Baskin è stato l'occasione per rimettermi in gioco, conoscere persone nuove e scoprire una disciplina di cui sapevo poco. Oggi gioco negli Orange, una squadra della società Pallacanestro Jesi New Baskin."
+        },
+        {
+          "titolo": "Come funziona",
+          "testo": "Il Baskin si ispira alla pallacanestro e ne adatta regole e ruoli, così che persone con capacità diverse possano giocare insieme. Le squadre sono di sei giocatori. I ruoli vanno da 1 a 5 e dipendono dalle capacità motorie di ciascuno, in modo che ognuno affronti avversari di livello simile. Anche i canestri hanno altezze diverse."
+        },
+        {
+          "titolo": "Un'inclusione concreta",
+          "testo": "Non si tratta semplicemente di permettere a tutti di essere in campo. Ognuno ha un ruolo effettivo e un compito che serve alla squadra. Le differenze non sono un ostacolo da superare: fanno parte del gioco e del modo in cui ci organizziamo."
+        },
+        {
+          "titolo": "Conoscersi per giocare bene",
+          "testo": "La prestazione individuale da sola non basta. Bisogna conoscere i compagni, capire cosa sa fare ciascuno e costruire il gioco a partire da lì. È una forma di collaborazione che richiede più attenzione verso gli altri."
+        },
+        {
+          "titolo": "Oltre i pregiudizi",
+          "testo": "Quando si pensa a sport e disabilità insieme, è facile immaginare qualcosa di meno serio, o una partita in cui qualcuno gioca e qualcun altro viene fatto giocare. Condividere il campo con persone con disabilità diverse smonta questa idea. Ci si allena, ci si passa la palla, si vince e si perde insieme. Come mi era già successo in piscina, ho imparato a guardare prima la persona. Nel Baskin la disabilità viene vista meno come un limite e più come una caratteristica di chi gioca: non restringe il suo ruolo in squadra, lo caratterizza. Ognuno ha un modo proprio di stare in campo, ed è da lì che nasce il suo contributo al gioco."
+        },
+        {
+          "titolo": "I primi allenamenti",
+          "testo": "All'inizio avevo qualche timore: era uno sport diverso da quello a cui ero abituato e non sapevo cosa aspettarmi. L'ambiente accogliente e la disponibilità delle persone mi hanno aiutato a sentirmi sempre più a mio agio. Gli allenamenti sono diventati anche un'occasione per costruire nuovi rapporti."
+        },
+        {
+          "titolo": "Cosa ho ritrovato e cosa ho scoperto",
+          "testo": "Del calcio ho ritrovato il senso di appartenenza, la collaborazione e il piacere di far parte di una squadra. In più ho conosciuto un modo diverso di vivere lo sport, in cui le persone partecipano secondo le proprie possibilità e non vengono definite dai propri limiti."
+        },
+        {
+          "titolo": "Cosa mi sta insegnando",
+          "testo": "Sto ancora imparando, sia a giocare sia a stare in un ambiente nuovo per me. Vedo in pratica come lo sport possa unire le persone, e come il contributo di ciascuno conti per il risultato di tutti."
+        }
+      ]
+    }
+  ]
+}

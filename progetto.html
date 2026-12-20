@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Applica subito il tema salvato, prima che la pagina venga disegnata.
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("tema") ?? "light dark"; } catch {}
+  </script>
+  <title>Progetto – Lorenzo Federici</title>
+  <meta name="description" content="Scheda di approfondimento di un progetto informatico di Lorenzo Federici.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="src/app.js" defer></script>
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="header">
+    <div class="contenitore header-riga">
+      <a class="nome" href="index.html">Lorenzo Federici</a>
+      <div class="contatti">
+        <button class="pulsante discreto" type="button" aria-expanded="false" aria-controls="contatti-pannello">Contatti</button>
+        <div class="contatti-pannello" id="contatti-pannello">
+          <a id="contatto-telefono" href="#"><svg class="icona" aria-hidden="true"><use href="img/icons.svg#phone"/></svg><span>Telefono</span></a>
+          <a id="contatto-email" href="#"><svg class="icona" aria-hidden="true"><use href="img/icons.svg#mail"/></svg><span>Email</span></a>
+        </div>
+      </div>
+      <nav aria-label="Principale">
+        <ul class="menu" id="menu" popover>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="chi-sono.html">Chi sono</a></li>
+          <li><a href="esperienze.html">Esperienze</a></li>
+          <li><a href="progetti.html" aria-current="true">Progetti</a></li>
+          <li><a href="attivita.html">Attività</a></li>
+        </ul>
+      </nav>
+      <button class="pulsante solo-icona" id="tema" type="button">
+        <span class="per-scuro"><svg class="icona" aria-hidden="true"><use href="img/icons.svg#moon"/></svg><span class="solo-lettori">Passa al tema scuro</span></span>
+        <span class="per-chiaro"><svg class="icona" aria-hidden="true"><use href="img/icons.svg#sun"/></svg><span class="solo-lettori">Passa al tema chiaro</span></span>
+      </button>
+      <button class="pulsante solo-icona apri-menu" type="button" popovertarget="menu">
+        <svg class="icona" aria-hidden="true"><use href="img/icons.svg#menu"/></svg><span class="solo-lettori">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="contenitore" id="contenuto">
+    <p class="ritorno"><a href="progetti.html">Tutti i progetti</a></p>
+    <div id="progetto"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenitore">
+      <p>Lorenzo Federici, 5AM Informatica, IIS Marconi Pieralisi</p>
+      <ul>
+        <li><a href="https://github.com/DerefDev" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="docs/cv/FedericiLorenzo_CV.pdf" target="_blank">Curriculum</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Applica subito il tema salvato, prima che la pagina venga disegnata.
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("tema") ?? "light dark"; } catch {}
+  </script>
+  <title>Chi sono – Lorenzo Federici</title>
+  <meta name="description" content="Chi è Lorenzo Federici: studi, competenze, certificazioni e curriculum.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="src/app.js" defer></script>
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="header">
+    <div class="contenitore header-riga">
+      <a class="nome" href="index.html">Lorenzo Federici</a>
+      <div class="contatti">
+        <button class="pulsante discreto" type="button" aria-expanded="false" aria-controls="contatti-pannello">Contatti</button>
+        <div class="contatti-pannello" id="contatti-pannello">
+          <a id="contatto-telefono" href="#"><svg class="icona" aria-hidden="true"><use href="img/icons.svg#phone"/></svg><span>Telefono</span></a>
+          <a id="contatto-email" href="#"><svg class="icona" aria-hidden="true"><use href="img/icons.svg#mail"/></svg><span>Email</span></a>
+        </div>
+      </div>
+      <nav aria-label="Principale">
+        <ul class="menu" id="menu" popover>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="chi-sono.html" aria-current="page">Chi sono</a></li>
+          <li><a href="esperienze.html">Esperienze</a></li>
+          <li><a href="progetti.html">Progetti</a></li>
+          <li><a href="attivita.html">Attività</a></li>
+        </ul>
+      </nav>
+      <button class="pulsante solo-icona" id="tema" type="button">
+        <span class="per-scuro"><svg class="icona" aria-hidden="true"><use href="img/icons.svg#moon"/></svg><span class="solo-lettori">Passa al tema scuro</span></span>
+        <span class="per-chiaro"><svg class="icona" aria-hidden="true"><use href="img/icons.svg#sun"/></svg><span class="solo-lettori">Passa al tema chiaro</span></span>
+      </button>
+      <button class="pulsante solo-icona apri-menu" type="button" popovertarget="menu">
+        <svg class="icona" aria-hidden="true"><use href="img/icons.svg#menu"/></svg><span class="solo-lettori">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="contenitore" id="contenuto">
+    <div class="testata">
+      <h1>Chi sono</h1>
+      <p>Sono Lorenzo Federici, studio Informatica a Jesi. Sono curioso, mi piace mettermi in gioco e capire come funzionano le cose.</p>
+    </div>
+
+    <div class="profilo">
+      <div class="testo">
+        <h2>Il mio percorso e l'informatica</h2>
+        <p>L'informatica mi ha sempre incuriosito perché unisce ragionamento logico, creatività e problemi concreti da risolvere. A scuola ho affrontato ambiti diversi: programmazione, sviluppo web, database, reti e infrastrutture. Molte di queste basi le ho poi approfondite con progetti personali e attività pratiche.</p>
+        <p>Imparare un linguaggio o una tecnologia per me è solo una parte del lavoro. Mi interessa soprattutto capire come combinare strumenti diversi per realizzare qualcosa che funzioni. Parto da un problema, cerco di comprenderlo e provo a risolverlo, anche passando per tentativi, errori e miglioramenti progressivi.</p>
+        <p>È così che sono nati i <a href="progetti.html">progetti</a> raccolti in questo sito: alcuni a scuola, altri in azienda, altri ancora per conto mio.</p>
+
+        <h3>Fuori dall'informatica</h3>
+        <p>Accanto allo studio porto avanti diverse <a href="attivita.html">attività extrascolastiche</a>, che considero una parte importante della mia formazione. Mi aiutano a crescere come persona, a conoscermi meglio e a confrontarmi con realtà diverse dalla mia.</p>
+        <p>Mi hanno permesso anche di sviluppare competenze trasversali che a scuola si allenano meno: ascoltare, collaborare, prendermi delle responsabilità e adattarmi alle situazioni. Le ritrovo ogni giorno, anche quando lavoro a un progetto informatico.</p>
+      </div>
+      <aside aria-label="In sintesi">
+        <dl class="dati">
+          <div><dt>Scuola</dt><dd>IIS Marconi Pieralisi, Jesi</dd></div>
+          <div><dt>Classe e indirizzo</dt><dd>5AM, Informatica e Telecomunicazioni</dd></div>
+          <div><dt>Lingue</dt><dd>Italiano, inglese B2, francese A2</dd></div>
+          <div><dt>Dopo il diploma</dt><dd>Università</dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <section class="sezione" aria-labelledby="titolo-competenze">
+      <h2 id="titolo-competenze">Cosa so usare</h2>
+      <dl class="righe">
+        <div><dt>Programmazione</dt><dd>C# e JavaScript, conoscenze di C, Python e Java, basi di Assembly.</dd></div>
+        <div><dt>Web e dati</dt><dd>HTML, CSS, SQL e Supabase.</dd></div>
+        <div><dt>Sviluppo software</dt><dd>Analizzare un problema, progettare una soluzione e trasformarla in un'applicazione.</dd></div>
+        <div><dt>Reti e infrastrutture</dt><dd>Configurazione e simulazione di reti con Cisco Packet Tracer, elementi principali di un ambiente informatico.</dd></div>
+        <div><dt>Strumenti digitali</dt><dd>Word, Excel e PowerPoint. Strumenti di intelligenza artificiale, da usare con consapevolezza.</dd></div>
+      </dl>
+    </section>
+
+    <section class="sezione" aria-labelledby="titolo-lavoro">
+      <h2 id="titolo-lavoro">Come lavoro</h2>
+      <dl class="righe">
+        <div><dt>Con gli altri</dt><dd>Collaboro volentieri in gruppo e so relazionarmi con persone molto diverse tra loro.</dd></div>
+        <div><dt>In autonomia</dt><dd>Organizzo attività e impegni, e porto a termine quello che mi viene affidato.</dd></div>
+        <div><dt>Davanti a un imprevisto</dt><dd>Cerco di restare calmo, ragionare e trovare una soluzione pratica.</dd></div>
+        <div><dt>In un contesto nuovo</dt><dd>Mi adatto, faccio domande e sono disponibile a imparare.</dd></div>
+      </dl>
+    </section>
+
+    <section class="sezione" aria-labelledby="titolo-esperienze">
+      <h2 id="titolo-esperienze">Le esperienze che mi hanno formato</h2>
+      <dl class="righe">
+        <div>
+          <dt>i-LABS Industry, Jesi</dt>
+          <dd>Ho sviluppato software in un ambiente professionale, integrando servizi esterni e usando l'intelligenza artificiale come supporto. Ho capito che la tecnica non basta: servono anche collaborazione, organizzazione e capacità di adattarsi.</dd>
+          <dd><a href="esperienze.html#fsl">Leggi di i-LABS</a></dd>
+        </div>
+        <div>
+          <dt>Erasmus a Dublino</dt>
+          <dd>Ai campi estivi WhizzKids, all'University College Dublin, ho affiancato i ragazzi nelle attività di informatica e in quelle ricreative. Ho imparato ad adattare il mio modo di comunicare a chi avevo davanti, in inglese.</dd>
+          <dd><a href="esperienze.html#erasmus">Leggi dell'Erasmus</a></dd>
+        </div>
+        <div>
+          <dt>Volontariato in piscina</dt>
+          <dd>Ho affiancato persone con disabilità intellettive e relazionali durante le attività in acqua. È stata un'esperienza diversa da quelle legate alla tecnologia, ma altrettanto importante per la mia crescita.</dd>
+          <dd><a href="scheda-attivita.html?id=piscina">Leggi del volontariato</a></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="sezione" id="certificazioni" aria-labelledby="titolo-certificazioni">
+      <h2 id="titolo-certificazioni">Lingue e certificazioni</h2>
+      <p class="introduzione">L'italiano è la mia lingua madre. A Dublino ho usato l'inglese ogni giorno, al lavoro e fuori, e oggi mi sento più sicuro a parlarlo anche lontano dalla scuola.</p>
+      <dl class="righe">
+        <div>
+          <dt>Inglese, livello B2</dt>
+          <dd>First Certificate in English, Cambridge. Voto B, punteggio 173. Esame del 24 gennaio 2025.</dd>
+          <dd><a href="docs/certificazioni/inglese-first-b2.pdf" target="_blank" aria-label="Apri il certificato di inglese">Apri il certificato</a></dd>
+        </div>
+        <div>
+          <dt>Francese, livello A2</dt>
+          <dd>DELF A2, France Éducation international. Rilasciato il 12 aprile 2022.</dd>
+          <dd><a href="docs/certificazioni/francese-delf-a2.pdf" target="_blank" aria-label="Apri il certificato di francese">Apri il certificato</a></dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="sezione" aria-labelledby="titolo-futuro">
+      <h2 id="titolo-futuro">Il futuro</h2>
+      <div class="testo">
+        <p>Dopo il diploma voglio continuare a studiare all'università. L'informatica resta un ambito che mi interessa e in cui ho già fatto esperienze concrete, ma non sento il bisogno di decidere oggi un percorso professionale preciso: voglio continuare a esplorare possibilità diverse.</p>
+        <p>Porto con me la capacità di affrontare i problemi, la voglia di mettermi alla prova e la disponibilità a imparare dagli altri. Il mio percorso è ancora in costruzione, e saranno anche gli incontri e le esperienze dei prossimi anni a definire chi vorrò diventare.</p>
+      </div>
+    </section>
+
+    <section class="sezione" aria-labelledby="titolo-cv">
+      <div class="cv">
+        <svg class="icona" aria-hidden="true"><use href="img/icons.svg#file-text"/></svg>
+        <div>
+          <h2 id="titolo-cv">Curriculum vitae</h2>
+          <p class="dettaglio">PDF in inglese, 2 pagine</p>
+        </div>
+        <div class="azioni">
+          <a class="pulsante" href="docs/cv/FedericiLorenzo_CV.pdf" target="_blank">Visualizza</a>
+          <a class="pulsante secondario" href="docs/cv/FedericiLorenzo_CV.pdf" download><svg class="icona" aria-hidden="true"><use href="img/icons.svg#download"/></svg>Scarica</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="contenitore">
+      <p>Lorenzo Federici, 5AM Informatica, IIS Marconi Pieralisi</p>
+      <ul>
+        <li><a href="https://github.com/DerefDev" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="docs/cv/FedericiLorenzo_CV.pdf" target="_blank">Curriculum</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Applica subito il tema salvato, prima che la pagina venga disegnata.
+    try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem("tema") ?? "light dark"; } catch {}
+  </script>
+  <title>FSL &amp; Erasmus – Lorenzo Federici</title>
+  <meta name="description" content="Le esperienze formative di Lorenzo Federici: FSL a i-LABS Jesi ed Erasmus a Dublino con WhizzKids.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <script src="src/app.js" defer></script>
+</head>
+<body>
+  <a class="salta" href="#contenuto">Vai al contenuto</a>
+
+  <header class="header">
+    <div class="contenitore header-riga">
+      <a class="nome" href="index.html">Lorenzo Federici</a>
+      <div class="contatti">
+        <button class="pulsante discreto" type="button" aria-expanded="false" aria-controls="contatti-pannello">Contatti</button>
+        <div class="contatti-pannello" id="contatti-pannello">
+          <a id="contatto-telefono" href="#"><svg class="icona" aria-hidden="true"><use href="img/icons.svg#phone"/></svg><span>Telefono</span></a>
+          <a id="contatto-email" href="#"><svg class="icona" aria-hidden="true"><use href="img/icons.svg#mail"/></svg><span>Email</span></a>
+        </div>
+      </div>
+      <nav aria-label="Principale">
+        <ul class="menu" id="menu" popover>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="chi-sono.html">Chi sono</a></li>
+          <li><a href="esperienze.html" aria-current="page">Esperienze</a></li>
+          <li><a href="progetti.html">Progetti</a></li>
+          <li><a href="attivita.html">Attività</a></li>
+        </ul>
+      </nav>
+      <button class="pulsante solo-icona" id="tema" type="button">
+        <span class="per-scuro"><svg class="icona" aria-hidden="true"><use href="img/icons.svg#moon"/></svg><span class="solo-lettori">Passa al tema scuro</span></span>
+        <span class="per-chiaro"><svg class="icona" aria-hidden="true"><use href="img/icons.svg#sun"/></svg><span class="solo-lettori">Passa al tema chiaro</span></span>
+      </button>
+      <button class="pulsante solo-icona apri-menu" type="button" popovertarget="menu">
+        <svg class="icona" aria-hidden="true"><use href="img/icons.svg#menu"/></svg><span class="solo-lettori">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="contenitore" id="contenuto">
+    <div class="testata">
+      <h1>FSL &amp; Erasmus</h1>
+      <p>Nel 2026 ho lavorato in due posti molto diversi: un laboratorio tecnologico vicino a casa e un campo estivo a Dublino.</p>
+      <div class="azioni">
+        <a class="pulsante secondario" href="#fsl">i-LABS, Jesi</a>
+        <a class="pulsante secondario" href="#erasmus">WhizzKids, Dublino</a>
+      </div>
+    </div>
+
+    <section class="esperienza" id="fsl" aria-labelledby="titolo-fsl">
+      <h2 id="titolo-fsl">FSL a i-LABS</h2>
+      <div class="esperienza-dati">
+        <div>
+          <img class="logo" src="img/experiences/logo-ilabs.webp" alt="Logo di i-LABS Industry">
+          <dl class="dati">
+            <div><dt>Dove</dt><dd>i-LABS Industry, Jesi</dd></div>
+            <div><dt>Quando</dt><dd>18 maggio – inizio giugno 2026<br>7 – 18 settembre 2026</dd></div>
+            <div><dt>Ruolo</dt><dd>Sviluppatore software</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="testo">
+        <p class="guida">i-LABS Industry è un laboratorio di Jesi che aiuta le imprese a sperimentare tecnologie digitali e automazione, facendo da ponte con la ricerca.</p>
+        <div class="azioni">
+          <a class="pulsante" href="https://www.ilabsindustry.it/" target="_blank" rel="noopener">Sito di i-LABS<svg class="icona" aria-hidden="true"><use href="img/icons.svg#external-link"/></svg></a>
+        </div>
+
+        <h3>Un'esperienza in coppia</h3>
+        <p>Ho fatto tutto il percorso con Giovanni Fabrizi, un mio compagno di classe. Lavorare insieme è stata una parte importante dell'esperienza: ci siamo confrontati, ci siamo scambiati idee e abbiamo collaborato su tutte le attività che ci venivano affidate. Oltre alle conoscenze tecniche imparate a scuola, abbiamo messo in pratica la capacità di comunicare, organizzarci e trovare soluzioni insieme.</p>
+
+        <h3>Il primo vero ambiente di lavoro</h3>
+        <p>Fino ad allora conoscevamo l'informatica soprattutto attraverso lezioni, esercizi e attività scolastiche. In azienda abbiamo visto come le competenze tecniche si usano in un contesto reale, dove il lavoro risponde a esigenze concrete e fa parte di un'organizzazione più ampia.</p>
+        <p>L'ambiente era tranquillo e informale. Abbiamo conosciuto le persone che lavoravano nella struttura e osservato come collaboravano e organizzavano le attività. Anche le pause e le conversazioni con i colleghi sono state un modo per conoscere meglio l'ambiente e le persone.</p>
+
+        <h3>Più autonomia che a scuola</h3>
+        <p>Le attività non arrivavano sempre con istruzioni dettagliate. Spesso toccava a noi organizzarci, confrontarci e decidere come procedere: dividerci i compiti, discutere le soluzioni possibili e affrontare le difficoltà. Quando serviva potevamo rivolgerci al tutor, che ci dava indicazioni e supporto. Così abbiamo sviluppato un modo di lavorare più indipendente.</p>
+
+        <h3>Cosa abbiamo realizzato</h3>
+        <p>Nel primo periodo abbiamo sviluppato <a href="progetto.html?id=sgrunfrunner">SgrunfRunner</a>, un gioco per browser pensato per Sarnano Comix 2026.</p>
+        <p>A settembre abbiamo lavorato al <a href="progetto.html?id=gestionale">gestionale personale</a>, un'applicazione web per le finanze basata su Supabase e SQL.</p>
+        <p>Sempre per Sarnano Comix abbiamo sviluppato la prima parte di <a href="progetto.html?id=sarnano-quest">Sarnano Comix Quest</a>, una caccia al tesoro con bracciali elettronici che comunicano via radio. Siamo partiti da prove nel laboratorio, muovendoci per vedere come cambiava il segnale con la distanza, e siamo arrivati a due missioni funzionanti.</p>
+        <p>Abbiamo realizzato anche <a href="progetto.html?id=ultron-bot">iLabs Ultron</a>, un bot Telegram che assegna a rotazione le mansioni d'ufficio, dalla spazzatura alla posta. Gira sul server dell'azienda e i dipendenti lo usano ogni giorno.</p>
+
+        <h3>Lavorare in squadra</h3>
+        <p>Non sempre partivamo dalla stessa idea o affrontavamo un problema nello stesso modo. Confrontarsi voleva dire ascoltare il punto di vista dell'altro, valutare le alternative e arrivare a una soluzione condivisa. Abbiamo capito che lavorare in squadra non significa solo dividersi i compiti: bisogna tenersi aggiornati, aiutarsi e prendersi insieme la responsabilità del risultato.</p>
+
+        <h3>L'informatica come strumento</h3>
+        <p>Per i progetti abbiamo usato la programmazione ad agenti, seguendo il workflow dell'azienda: parti dello sviluppo vengono affidate ad agenti di intelligenza artificiale, guidati da chi programma. Abbiamo visto come strumenti digitali e intelligenza artificiale si usano concretamente nel lavoro. L'informatica non è solo un insieme di linguaggi da imparare: è una risorsa per semplificare processi, risolvere problemi e lavorare meglio.</p>
+
+        <h3>Non solo informatica</h3>
+        <p>Accanto alle attività tecniche ci siamo occupati anche di aspetti pratici, come preparare gli spazi e sistemare gli ambienti di lavoro. Contribuire al funzionamento di un'azienda vuol dire anche essere disponibili a fare cose diverse e adattarsi a quello che serve. Il lavoro quotidiano non coincide sempre con la propria specializzazione, ma ogni attività ha la sua importanza.</p>
+
+        <h3>Cosa ho imparato</h3>
+        <ul class="elenco">
+          <li>Organizzarmi e gestire il tempo senza istruzioni dettagliate.</li>
+          <li>Collaborare con un compagno: dividersi il lavoro, confrontarsi e decidere insieme.</li>
+          <li>Integrare servizi esterni in un'applicazione.</li>
+          <li>Usare strumenti di intelligenza artificiale nello sviluppo.</li>
+          <li>Affrontare situazioni che non hanno una soluzione già definita.</li>
+          <li>Portare avanti con serietà un compito affidato, e chiedere supporto quando serve.</li>
+        </ul>
+
+        <h3>Cosa mi lascia</h3>
+        <p>È stata un'occasione di crescita e di orientamento. Averla condivisa con un compagno di classe l'ha resa ancora più significativa: siamo passati da un lavoro scolastico a una collaborazione più vicina a quella di un contesto professionale. Ho conosciuto più da vicino il mondo del lavoro, le responsabilità che comporta e le competenze che serviranno per affrontare il futuro.</p>
+
+        <div class="foto-griglia">
+          <img class="media" src="img/experiences/ilabs-laboratorio.webp" alt="Il laboratorio di i-LABS Industry, con postazioni di lavoro e macchinari" loading="lazy">
+          <img class="media quadra" src="img/experiences/ilabs-cobot.webp" alt="Un braccio robotico collaborativo davanti al pannello di i-LABS Industry" loading="lazy">
+          <img class="media quadra" src="img/experiences/ilabs-robot.webp" alt="Un robot industriale verde tra gli scatoloni nel laboratorio" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="esperienza" id="erasmus" aria-labelledby="titolo-erasmus">
+      <h2 id="titolo-erasmus">Erasmus a Dublino</h2>
+      <div class="esperienza-dati">
+        <div>
+          <img class="logo" src="img/experiences/logo-whizzkids.webp" alt="Logo di WhizzKids">
+          <dl class="dati">
+            <div><dt>Dove</dt><dd>WhizzKids, University College Dublin</dd></div>
+            <div><dt>Quando</dt><dd>3 luglio – 2 agosto 2026</dd></div>
+            <div><dt>Ruolo</dt><dd>Supporto agli studenti e staff del campo estivo</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="testo">
+        <p class="guida">WhizzKids organizza in Irlanda campi estivi di tecnologia e programmazione per ragazzi, ospitati nelle università.</p>
+        <div class="azioni">
+          <a class="pulsante" href="https://www.instagram.com/whizzkids_training" target="_blank" rel="noopener">Instagram di WhizzKids<svg class="icona" aria-hidden="true"><use href="img/icons.svg#external-link"/></svg></a>
+        </div>
+
+        <h3>Un mese fuori dall'Italia</h3>
+        <p>Dal 3 luglio al 2 agosto 2026 ho vissuto a Dublino per l'Erasmus, all'interno del mio percorso di Formazione Scuola-Lavoro. Per un mese ho conosciuto una realtà diversa da quella a cui ero abituato e ho visto come si lavora fuori dall'Italia.</p>
+
+        <h3>Di nuovo con Giovanni</h3>
+        <p>Anche questa volta c'era Giovanni Fabrizi, il compagno di classe con cui avevo fatto l'FSL a i-LABS. Poter contare l'uno sull'altro ci ha aiutato ad affrontare un contesto nuovo. Allo stesso tempo abbiamo conosciuto persone nuove, colleghi e ragazzi di provenienze diverse, e siamo diventati più autonomi rispetto alle abitudini di casa.</p>
+
+        <h3>Cosa facevo</h3>
+        <p>Ero assistente: affiancavo lo staff durante le attività e seguivo i ragazzi negli esercizi. Non dovevo solo osservare, ma esserci, aiutare chi era in difficoltà e contribuire al buon andamento della giornata. Davo una mano anche nelle attività ricreative, insieme agli insegnanti e al resto dello staff.</p>
+
+        <h3>Spiegare a chi sta imparando</h3>
+        <p>Seguivo ragazzi di età e capacità diverse in attività di HTML, CSS e Python. Conoscere gli argomenti non bastava: dovevo riuscire a farli capire. Bisogna ascoltare, capire dove sta la difficoltà e aiutare senza sostituirsi a chi sta lavorando. Ognuno impara con tempi e modi propri, quindi ci vogliono pazienza, spiegazioni adattate alla persona e incoraggiamento a trovare da soli la soluzione.</p>
+
+        <h3>Lavorare con lo staff</h3>
+        <p>Affiancare persone con esperienza mi ha fatto vedere come si organizzano le giornate, come si gestiscono i gruppi e come si affrontano gli imprevisti. Ho capito quanto contino la collaborazione e la comunicazione tra colleghi. Anche in un ruolo di supporto, il proprio contributo serve al funzionamento di tutto.</p>
+
+        <h3>Lavorare e vivere in inglese</h3>
+        <p>Per un mese l'inglese è stato la lingua di tutti i giorni: con i colleghi, per capire le indicazioni, con i ragazzi e nella vita quotidiana. All'inizio dovevo stare più attento per capire tutto, ma con il passare dei giorni ho acquistato sicurezza e naturalezza. Sono andato oltre l'inglese studiato a scuola.</p>
+
+        <h3>Vivere in una città nuova</h3>
+        <p>Stare lontano da casa vuol dire abituarsi a un ambiente nuovo e organizzarsi da sé. Ho gestito in autonomia orari, impegni, spostamenti e mezzi pubblici in una città che non conoscevo. Ho scoperto una cultura diversa e abitudini lontane dalle mie.</p>
+
+        <h3>Cosa ho imparato</h3>
+        <ul class="elenco">
+          <li>Spiegare concetti tecnici in modo semplice, e farlo in inglese.</li>
+          <li>Avere pazienza e adattarmi ai tempi di chi impara.</li>
+          <li>Lavorare in squadra in un ambiente internazionale.</li>
+          <li>Relazionarmi con ragazzi di età differenti.</li>
+          <li>Organizzarmi in autonomia e adattarmi a ritmi nuovi.</li>
+          <li>Gestire con sicurezza le responsabilità affidate.</li>
+        </ul>
+
+        <h3>Cosa mi lascia</h3>
+        <p>È una delle esperienze più formative del mio percorso. Ho usato quello che ho studiato in un contesto internazionale, ma soprattutto sono uscito dalla mia zona di comfort. Sono tornato con nuove competenze e con più consapevolezza delle mie capacità. Ho capito quanto sia importante mettersi in gioco, imparare dagli altri e cogliere le occasioni nuove.</p>
+
+        <div class="foto-griglia">
+          <img class="media" src="img/experiences/dublino-centro.webp" alt="Una strada di Dublino con la torre dell'orologio in mattoni rossi" loading="lazy">
+          <img class="media quadra" src="img/experiences/dublino-ucd.webp" alt="La scritta UCD nel prato del campus dell'University College Dublin" loading="lazy">
+          <img class="media quadra" src="img/experiences/whizzkids-aula.webp" alt="Ragazzi al lavoro ai computer in un'aula del campo estivo WhizzKids" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="contenitore">
+      <p>Lorenzo Federici, 5AM Informatica, IIS Marconi Pieralisi</p>
+      <ul>
+        <li><a href="https://github.com/DerefDev" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="docs/cv/FedericiLorenzo_CV.pdf" target="_blank">Curriculum</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

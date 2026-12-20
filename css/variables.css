@@ -1,0 +1,74 @@
+/* Font locali: il sito funziona anche senza connessione. */
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Tema: di base segue il sistema, il pulsante nell'header cambia il <meta name="color-scheme">. */
+:root {
+  color-scheme: light dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+/* Palette Forest & Orange: light-dark(valore chiaro, valore scuro). */
+:root {
+  --sfondo: light-dark(#f4f5ef, #1b201c);
+  --superficie: light-dark(#e5e9df, #29332b);
+  --testo: light-dark(#303a31, #edf0e8);
+  /* #78816B del brief arriva solo a 3.7:1: scurito per rispettare WCAG AA. */
+  --testo-secondario: light-dark(#5c6651, #a5b09a);
+  --bordo: light-dark(#d5dbd0, #414c42);
+  --bordo-controlli: light-dark(#78816b, #85927e);
+
+  --accento: light-dark(#d76b3f, #f08a5b); /* dettagli, mai testo piccolo in light */
+  --accento-forte: light-dark(#a94725, #ffb18a); /* link e testo */
+  --pulsante: light-dark(#a94725, #f08a5b);
+  --pulsante-hover: light-dark(#8f3a1c, #ffb18a);
+  --su-pulsante: light-dark(#ffffff, #1b201c);
+
+  --bosco: light-dark(#303a31, #35443a);
+  --bosco-hover: light-dark(#3b483d, #3f5045);
+  --su-bosco: #edf0e8;
+  --su-bosco-secondario: #c5cebc;
+
+  --ombra: 0 1px 2px light-dark(rgb(48 58 49 / 0.06), rgb(0 0 0 / 0.25)),
+    0 8px 24px light-dark(rgb(48 58 49 / 0.07), rgb(0 0 0 / 0.22));
+
+  --font-testo: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --testo-xs: 0.8125rem;
+  --testo-s: 0.9375rem;
+  --testo-m: 1.0625rem;
+  --testo-l: 1.25rem;
+  --titolo-3: 1.375rem;
+  --titolo-2: clamp(1.625rem, 1.35rem + 1.1vw, 2.125rem);
+  --titolo-1: clamp(2.125rem, 1.6rem + 2.2vw, 3.25rem);
+
+  --spazio-1: 0.5rem;
+  --spazio-2: 1rem;
+  --spazio-3: 1.5rem;
+  --spazio-4: 2.5rem;
+  --spazio-5: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+
+  --raggio: 16px;
+  --raggio-s: 12px;
+  --altezza-header: 4.5rem;
+  --transizione: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}

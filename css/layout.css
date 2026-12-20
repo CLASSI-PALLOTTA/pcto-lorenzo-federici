@@ -1,0 +1,357 @@
+/* Struttura delle pagine: base, header, footer e griglie. I componenti sono in components.css. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: calc(var(--altezza-header) + 1rem);
+  accent-color: var(--accento);
+  scrollbar-color: var(--bordo-controlli) transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sfondo);
+  color: var(--testo);
+  font: 400 var(--testo-m) / 1.65 var(--font-testo);
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--titolo-1); }
+h2 { font-size: var(--titolo-2); }
+h3 { font-size: var(--titolo-3); letter-spacing: -0.01em; }
+
+p { margin: 0; max-width: 65ch; text-wrap: pretty; }
+ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+img { display: block; max-width: 100%; }
+button, select { font: inherit; color: inherit; }
+
+a {
+  color: var(--accento-forte);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--accento-forte);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--accento);
+  color: #1b201c;
+}
+
+.contenitore {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+
+.solo-lettori {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.salta {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  border-radius: var(--raggio-s);
+  background: var(--pulsante);
+  color: var(--su-pulsante);
+}
+
+.salta:focus { top: 0.75rem; }
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--sfondo);
+  border-bottom: 1px solid var(--bordo);
+}
+
+.header-riga {
+  height: var(--altezza-header);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nome {
+  margin-right: 0.25rem;
+  color: var(--testo);
+  font-size: 1.125rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nome:hover { color: var(--accento-forte); }
+
+.header nav { margin-left: auto; }
+
+.menu {
+  list-style: none;
+  border: 0;
+  color: inherit;
+}
+
+.menu a {
+  display: block;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--raggio-s);
+  color: var(--testo);
+  font-size: var(--testo-s);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--transizione);
+}
+
+.menu a:hover { background: var(--superficie); }
+
+.menu a[aria-current] {
+  color: var(--accento-forte);
+  text-decoration: underline;
+  text-decoration-color: var(--accento);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+
+/* Su schermi stretti il menu è un popover nativo, aperto dal pulsante. */
+.menu:popover-open {
+  position: fixed;
+  inset: calc(var(--altezza-header) + 0.5rem) 1.25rem auto;
+  width: auto;
+  margin: 0;
+  padding: 0.5rem;
+  background: var(--sfondo);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+}
+
+.menu:popover-open a {
+  padding: 0.75rem 1rem;
+  font-size: var(--testo-m);
+}
+
+@media (min-width: 56rem) {
+  .menu {
+    position: static;
+    display: flex;
+    gap: 0.125rem;
+    width: auto;
+    margin: 0;
+    background: none;
+    overflow: visible;
+  }
+
+  .header .apri-menu { display: none; }
+}
+
+/* Contatti */
+.contatti { position: relative; }
+
+.contatti-pannello {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  left: 0;
+  width: max-content;
+  padding: 0.5rem;
+  background: var(--sfondo);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 -6px;
+  transition: opacity var(--transizione), translate var(--transizione), visibility var(--transizione);
+}
+
+/* Ponte invisibile: il mouse può passare dal pulsante al pannello senza chiuderlo. */
+.contatti-pannello::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem 0 100%;
+}
+
+[aria-expanded="true"] + .contatti-pannello {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+}
+
+.contatti-pannello a {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--raggio-s);
+  color: var(--testo);
+  font-size: var(--testo-s);
+  text-decoration: none;
+}
+
+.contatti-pannello a:hover { background: var(--superficie); }
+.contatti-pannello .icona { color: var(--accento-forte); }
+
+@media (max-width: 30rem) {
+  .contatti { position: static; }
+  .contatti-pannello { left: 1.25rem; right: 1.25rem; width: auto; }
+  .header-riga { gap: 0.25rem; }
+  .nome { font-size: 1rem; }
+}
+
+/* Footer */
+.footer {
+  margin-top: var(--spazio-5);
+  border-top: 1px solid var(--bordo);
+  color: var(--testo-secondario);
+  font-size: var(--testo-s);
+}
+
+.footer .contenitore {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-block: 1.75rem;
+}
+
+.footer ul {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+/* Blocchi di pagina */
+.testata {
+  display: grid;
+  gap: var(--spazio-2);
+  padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem) var(--spazio-4);
+}
+
+.testata p,
+.guida {
+  color: var(--testo-secondario);
+  font-size: var(--testo-l);
+  line-height: 1.55;
+}
+
+.sezione { margin-top: var(--spazio-5); }
+.sezione > h2 { margin-bottom: var(--spazio-3); }
+
+.testo { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spazio-2); align-content: start; }
+.testo h3:not(:first-child) { margin-top: var(--spazio-3); }
+
+/* Home */
+.apertura {
+  display: grid;
+  gap: var(--spazio-4) clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) 0;
+}
+
+.apertura-testo { display: grid; gap: var(--spazio-3); justify-items: start; }
+
+.sezioni {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.875rem;
+  list-style: none;
+}
+
+.sezioni .larga { grid-column: 1 / -1; }
+
+/* Chi sono */
+.profilo { display: grid; gap: var(--spazio-4) clamp(2rem, 6vw, 5rem); }
+.introduzione { margin-bottom: var(--spazio-3); }
+
+/* Esperienze */
+.esperienza {
+  display: grid;
+  gap: var(--spazio-3) clamp(2rem, 6vw, 5rem);
+  margin-top: var(--spazio-5);
+  padding-top: var(--spazio-4);
+  border-top: 1px solid var(--bordo);
+}
+
+.esperienza > h2 { grid-column: 1 / -1; }
+.esperienza:first-of-type { margin-top: 0; }
+.esperienza-dati { display: grid; gap: var(--spazio-3); align-content: start; }
+/* Fondo scuro in entrambi i temi: il logo di i-LABS è bianco. */
+.logo { width: 12rem; aspect-ratio: 3 / 2; object-fit: contain; margin-bottom: var(--spazio-3); padding: 0.875rem; border-radius: var(--raggio-s); background: var(--bosco); }
+
+.foto-griglia {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+  margin-top: var(--spazio-3);
+}
+
+.foto-griglia > :first-child { grid-column: 1 / -1; }
+
+/* Progetti e attività */
+.griglia-progetti { display: grid; gap: var(--spazio-3); }
+.progetto-corpo { display: grid; gap: var(--spazio-4) clamp(2rem, 6vw, 5rem); margin-top: var(--spazio-4); }
+
+@media (min-width: 44rem) {
+  .griglia-progetti { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 56rem) {
+  .apertura { grid-template-columns: 1fr 1.05fr; }
+  .profilo { grid-template-columns: 1.5fr 1fr; }
+  .esperienza { grid-template-columns: 17rem minmax(0, 1fr); }
+  .progetto-corpo { grid-template-columns: minmax(0, 1fr) 17rem; }
+  .esperienza-dati > div,
+  .progetto-scheda {
+    position: sticky;
+    top: calc(var(--altezza-header) + 1.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @view-transition { navigation: auto; }
+  .header { view-transition-name: header; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+
+.progetto-corpo .media { margin-block: 0 var(--spazio-2); }
+.progetto-corpo .elenco + .media { margin-top: var(--spazio-2); }
+.ritorno { margin-top: var(--spazio-3); font-size: var(--testo-s); }
+.ritorno + div > .testata { padding-top: var(--spazio-3); }
