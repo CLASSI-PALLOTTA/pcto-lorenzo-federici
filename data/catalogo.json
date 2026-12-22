@@ -1,19 +1,15 @@
 {
-  "contatti": {
-    "telefono": "+39 351 855 7079",
-    "email": "federicilorenzo.it@gmail.com"
-  },
   "evidenza": [
     {
       "titolo": "FSL a i-LABS",
       "testo": "In un laboratorio tecnologico di Jesi ho sviluppato un gioco per browser, un gestionale web, una caccia al tesoro elettronica e un bot Telegram.",
-      "collegamento": { "testo": "Leggi di i-LABS", "url": "esperienze.html#fsl" },
+      "collegamento": { "url": "esperienze.html#fsl" },
       "immagine": { "src": "resources/img/experiences/ilabs-laboratorio.webp", "alt": "Il laboratorio di i-LABS Industry, con postazioni di lavoro e macchinari", "etichetta": "", "larghezza": 1600, "altezza": 1000 }
     },
     {
       "titolo": "Erasmus a Dublino",
       "testo": "Con l'Erasmus ho affiancato i ragazzi dei campi estivi WhizzKids mentre imparavano HTML, CSS e Python. In inglese.",
-      "collegamento": { "testo": "Leggi dell'Erasmus", "url": "esperienze.html#erasmus" },
+      "collegamento": { "url": "esperienze.html#erasmus" },
       "immagine": { "src": "resources/img/experiences/dublino-centro.webp", "alt": "Una strada di Dublino con la torre dell'orologio in mattoni rossi", "etichetta": "", "larghezza": 1600, "altezza": 1000 }
     }
   ],

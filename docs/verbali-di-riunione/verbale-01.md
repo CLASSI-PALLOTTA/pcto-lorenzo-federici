@@ -57,7 +57,7 @@ Ogni progetto ha il link al codice su GitHub e, dove possibile, una versione da 
 
 ### Uso del JSON
 
-Progetti, attività, contenuti in evidenza e contatti stanno in un unico file, `data/catalogo.json`. Lo script `src/app.js` lo legge e costruisce card, filtri, carosello e schede di dettaglio.
+Progetti, attività e contenuti in evidenza stanno in un unico file, `data/catalogo.json`. Lo script `src/app.js` lo legge e costruisce card, filtri, carosello e schede di dettaglio. Telefono ed email invece sono scritti in `src/app.js`, codificati (Base64, al contrario) e ricomposti solo dallo script: così non compaiono in chiaro né nell'HTML né nel JSON.
 
 Motivi della scelta:
 
@@ -89,9 +89,10 @@ pcto-lorenzo-federici/
 ├── src/
 │   └── app.js               legge il JSON e crea card, filtri, carosello, dettagli, tema
 ├── data/
-│   └── catalogo.json        contenuti: progetti, attività, in evidenza, contatti
+│   └── catalogo.json        contenuti: progetti, attività, in evidenza
 ├── resources/
 │   ├── img/                 foto (projects, activities, experiences), favicon, icone
+│   ├── video/               video dell'Erasmus a Dublino, compresso per il web
 │   ├── cv/                  curriculum in PDF
 │   └── certificazioni/      certificati di inglese (B2) e francese (A2)
 ├── fonts/                   DM Sans e IBM Plex Mono, con licenza OFL
@@ -105,7 +106,7 @@ Criteri usati per la struttura:
 
 - **Pagine nella radice**: gli indirizzi restano corti (`.../progetti.html`) e tutti i percorsi relativi partono dallo stesso punto.
 - **Codice separato per tipo**: lo stile in `css/` (diviso in variabili, impaginazione e componenti), la logica in `src/`, i contenuti in `data/`. Per cambiare un testo si tocca solo il JSON, per cambiare un colore solo `variables.css`.
-- **Materiale del sito in `resources/`**: immagini, curriculum e certificazioni sono raccolti in un'unica cartella, separati dal codice. Le foto sono divise in sottocartelle per sezione (progetti, attività, esperienze), così il nome del file basta a capire a cosa serve.
+- **Materiale del sito in `resources/`**: immagini, video, curriculum e certificazioni sono raccolti in un'unica cartella, separati dal codice. Le foto sono divise in sottocartelle per sezione (progetti, attività, esperienze), così il nome del file basta a capire a cosa serve.
 - **Documentazione in `docs/`**: contiene solo i verbali, cioè il materiale che descrive il progetto e non viene mostrato nel sito.
 
 Header e footer sono scritti in ogni pagina, così la navigazione funziona anche se il JavaScript non parte.

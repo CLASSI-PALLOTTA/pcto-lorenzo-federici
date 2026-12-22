@@ -55,20 +55,22 @@
       <p>Sei progetti nati a scuola, in FSL e nel tempo libero. Il codice è tutto su GitHub.</p>
     </div>
 
-    <form class="filtri" id="filtri" hidden>
-      <fieldset>
-        <legend>Contesto</legend>
-        <div class="scelte">
-          <label><input class="solo-lettori" type="radio" name="contesto" value="" checked>Tutti</label>
+    <div class="filtri-posto">
+      <form class="filtri" id="filtri" hidden>
+        <fieldset>
+          <legend>Contesto</legend>
+          <div class="scelte">
+            <label><input class="solo-lettori" type="radio" name="contesto" value="" checked>Tutti</label>
+          </div>
+        </fieldset>
+        <div>
+          <label for="tecnologia">Tecnologia</label>
+          <select id="tecnologia" name="tecnologia">
+            <option value="">Tutte le tecnologie</option>
+          </select>
         </div>
-      </fieldset>
-      <div>
-        <label for="tecnologia">Tecnologia</label>
-        <select id="tecnologia" name="tecnologia">
-          <option value="">Tutte</option>
-        </select>
-      </div>
-    </form>
+      </form>
+    </div>
     <p class="stato" id="stato-progetti" role="status"></p>
     <div class="griglia-progetti" id="griglia-progetti"></div>
   </main>

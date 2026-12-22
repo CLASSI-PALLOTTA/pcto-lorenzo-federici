@@ -294,8 +294,23 @@ a:hover { text-decoration-thickness: 2px; }
 .apertura-testo { display: grid; gap: var(--spazio-2); justify-items: start; }
 .apertura-testo .pulsante { margin-top: var(--spazio-1); }
 
-/* Home: meno spazio prima del carosello, così si vede senza scorrere. */
 #carosello { margin-top: var(--spazio-4); }
+
+/* Telefono (iPhone 17 come riferimento, 402×874): tutto fino a "Chi sono" sta nella prima
+   schermata, sopra la barra di Safari. Carosello e "In evidenza" arrivano scorrendo. */
+@media (width < 44rem) {
+  :root { --altezza-header: 3.75rem; }
+  .apertura { gap: 0.875rem; padding-top: 0.75rem; }
+  .apertura-testo { gap: 0.5rem; }
+  .apertura h1 { font-size: 2rem; }
+  .apertura p { line-height: 1.45; }
+  .apertura .guida { font-size: var(--testo-m); }
+  .apertura-testo .pulsante { margin-top: 0.25rem; }
+  .apertura .sezioni { gap: 0.625rem; }
+  .apertura .sezioni a { min-height: 0; padding: 0.75rem 1rem; }
+  .apertura .sezioni .principale { min-height: 0; }
+  .apertura .sezioni .principale strong { font-size: 1.5rem; }
+}
 
 .sezioni {
   display: grid;
@@ -333,6 +348,12 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .foto-griglia > :first-child { grid-column: 1 / -1; }
+.testo h3 + .foto-griglia { margin-top: 0; } /* sotto un titoletto basta lo spazio della colonna */
+
+/* Video verticale (3:4) nella galleria: occupa due righe a sinistra, le foto accanto
+   passano a 3:2 così le due colonne finiscono alla stessa altezza. */
+.foto-griglia .video { grid-row: span 2; width: 100%; height: 100%; object-fit: cover; border-radius: var(--raggio-s); background: var(--bosco); }
+.foto-griglia .video ~ .media { aspect-ratio: 3 / 2; }
 
 /* Progetti e attività */
 .griglia-progetti { display: grid; gap: var(--spazio-3); }
@@ -343,7 +364,14 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 @media (min-width: 56rem) {
-  .apertura { grid-template-columns: 1fr 1.05fr; }
+  /* Desktop: l'apertura ha più respiro, il carosello resta subito sotto. */
+  .apertura { grid-template-columns: 1fr 1.05fr; padding-top: clamp(1.25rem, 4svh, 3.5rem); }
+  .apertura-testo { gap: var(--spazio-3); }
+  .apertura .sezioni { gap: 0.875rem; }
+  .apertura .sezioni a { min-height: 7rem; padding: 1.125rem 1.5rem; }
+  .apertura .sezioni .principale { min-height: 9.5rem; }
+  .apertura .sezioni .bassa { min-height: 0; }
+  #carosello { margin-top: var(--spazio-4); }
   .profilo { grid-template-columns: 1.5fr 1fr; }
   .esperienza { grid-template-columns: 17rem minmax(0, 1fr); }
   .progetto-corpo { grid-template-columns: minmax(0, 1fr) 17rem; }
@@ -352,6 +380,13 @@ a:hover { text-decoration-thickness: 2px; }
     position: sticky;
     top: calc(var(--altezza-header) + 1.5rem);
   }
+}
+
+/* Desktop basso (portatili): riquadri più compatti, così anche il carosello entra nella schermata. */
+@media (min-width: 56rem) and (max-height: 52rem) {
+  .apertura .sezioni a { min-height: 0; padding-block: 0.875rem; }
+  .apertura .sezioni .principale { min-height: 8rem; }
+  .apertura-testo { gap: var(--spazio-2); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

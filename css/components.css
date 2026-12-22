@@ -114,8 +114,8 @@
   isolation: isolate;
   overflow: hidden;
   min-height: 9.5rem;
-  background: var(--bosco);
-  color: var(--su-bosco);
+  background: var(--risalto);
+  color: var(--su-risalto);
 }
 
 /* Anelli di un tronco: richiamo discreto alla palette "Forest". */
@@ -123,27 +123,30 @@
   content: "";
   position: absolute;
   z-index: -1;
-  top: -12rem;
-  right: -8rem;
+  top: -10rem;
+  right: -9rem;
   width: 21rem;
   aspect-ratio: 1.12;
   rotate: -14deg;
+  scale: 0.72; /* piccoli e in angolo: decorano senza finire sotto il testo */
+  transform-origin: 75% 25%;
+  opacity: 0.6;
   border-radius: 48% 52% 55% 45% / 52% 46% 54% 48%;
-  border: 1.5px solid rgb(237 240 232 / 0.16);
+  border: 1.5px solid var(--anelli);
   box-shadow:
-    inset 0 0 0 1.4rem var(--bosco), inset 0 0 0 1.5rem rgb(237 240 232 / 0.16),
-    inset 0 0 0 3.1rem var(--bosco), inset 0 0 0 3.25rem #f08a5b,
-    inset 0 0 0 4.4rem var(--bosco), inset 0 0 0 4.5rem rgb(237 240 232 / 0.16),
-    inset 0 0 0 6.2rem var(--bosco), inset 0 0 0 6.3rem rgb(237 240 232 / 0.16);
+    inset 0 0 0 1.4rem var(--risalto), inset 0 0 0 1.5rem var(--anelli),
+    inset 0 0 0 3.1rem var(--risalto), inset 0 0 0 3.25rem var(--accento),
+    inset 0 0 0 4.4rem var(--risalto), inset 0 0 0 4.5rem var(--anelli),
+    inset 0 0 0 6.2rem var(--risalto), inset 0 0 0 6.3rem var(--anelli);
 }
 @media (min-width: 44rem) {
   .sezioni .principale::before { top: -9rem; right: -6rem; }
 }
 
-.sezioni .principale:hover { --bosco: var(--bosco-hover); background: var(--bosco); }
+.sezioni .principale:hover { --risalto: var(--risalto-hover); background: var(--risalto); }
 .sezioni .principale strong { font-size: var(--titolo-2); letter-spacing: -0.02em; }
 .sezioni .principale span,
-.sezioni .principale:hover span { color: var(--su-bosco-secondario); }
+.sezioni .principale:hover span { color: var(--su-risalto-secondario); }
 
 .sezioni .bassa { min-height: 0; }
 
@@ -181,6 +184,7 @@
 }
 
 .diapositiva .testo { align-content: center; justify-items: start; }
+.diapositiva .testo .pulsante { margin-top: 0.25rem; }
 
 .carosello-punti { display: flex; justify-content: center; margin-top: 0.75rem; }
 
@@ -210,9 +214,56 @@
   .diapositiva { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: var(--spazio-4); padding: 1.5rem; }
 }
 
+/* Desktop: Home e carosello stanno in una schermata. Il carosello prende l'altezza che resta
+   sotto l'apertura e la foto (sempre 16:10) si ridimensiona su quella, senza ritagli.
+   Solo fino a 2:1: su finestre più larghe e basse la foto diventerebbe minuscola. */
+@media (min-width: 56rem) and (min-height: 40rem) and (max-aspect-ratio: 2 / 1) {
+  main:has(> .apertura) {
+    flex: none; /* altrimenti flex: 1 del body ignora l'altezza */
+    display: flex;
+    flex-direction: column;
+    height: calc(100svh - var(--altezza-header));
+    padding-bottom: var(--spazio-2);
+  }
+
+  #carosello { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-top: clamp(1.5rem, 4svh, 2.5rem); }
+  #carosello .carosello-testa { margin-bottom: var(--spazio-2); }
+  #carosello h2 { font-size: var(--titolo-3); }
+  .carosello-pista { flex: 1; min-height: 9.5rem; max-height: 26rem; }
+  .diapositiva { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); padding: 1rem; gap: var(--spazio-4); }
+  .diapositiva .media { width: auto; height: 100%; min-height: 0; max-width: 55vw; }
+  .carosello-punti { margin-top: 0.25rem; }
+}
+
+/* Finestre larghe e basse (oltre 2:1, o sotto 40rem di altezza), come un telefono in orizzontale:
+   l'apertura riempie la prima schermata, il carosello arriva scorrendo a grandezza normale. */
+@media (min-width: 56rem) and (max-height: 39.99rem), (min-width: 56rem) and (min-aspect-ratio: 2001 / 1000) {
+  .apertura { min-height: calc(100svh - var(--altezza-header)); align-content: center; padding-block: var(--spazio-3); }
+  #carosello { margin-top: var(--spazio-3); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .carosello-pista { scroll-behavior: smooth; }
 }
+
+/* Card e diapositive cliccabili per intero: il link "Approfondisci" si allarga su tutto il riquadro
+   con ::after. Gli altri link (GitHub) restano sopra e si cliccano a parte. */
+.card,
+.diapositiva { position: relative; }
+
+.estesa::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--raggio);
+}
+
+.card .azioni a:not(.estesa) { position: relative; z-index: 1; }
+
+.card { transition: border-color var(--transizione), box-shadow var(--transizione); }
+.card:has(.estesa:hover) { border-color: var(--bordo-controlli); }
+.diapositiva { transition: background-color var(--transizione); }
+.diapositiva:has(.estesa:hover) { background: color-mix(in oklab, var(--superficie), var(--accento) 8%); }
 
 /* Card */
 .card {
@@ -317,3 +368,67 @@
 }
 
 .stato { margin-bottom: var(--spazio-2); color: var(--testo-secondario); font-size: var(--testo-s); }
+
+/* Barra dei filtri fissata sotto l'header (classi gestite da iniziaBarraFiltri in app.js). */
+.filtri.fissa {
+  position: fixed;
+  top: var(--altezza-header);
+  left: 0;
+  right: 0;
+  z-index: 9; /* sotto l'header: entra e esce scorrendo da dietro */
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.5rem max(1.25rem, (100% - 72rem) / 2);
+  background: var(--sfondo);
+  border-bottom: 1px solid var(--bordo);
+  box-shadow: var(--ombra);
+  translate: 0 -100%;
+  visibility: hidden;
+  transition: translate var(--transizione), visibility var(--transizione);
+}
+
+.filtri.fissa.visibile { translate: 0 0; visibility: visible; }
+
+/* Versione compatta: etichette solo per gli screen reader, scelte su una riga che scorre. */
+.fissa legend,
+.fissa label[for] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.fissa fieldset { flex: 1 1 auto; }
+.fissa .scelte { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 3px; margin: -3px; }
+.fissa .scelte label { flex: none; min-height: 2.5rem; white-space: nowrap; }
+.fissa > div { flex: 0 1 12rem; min-width: 7.5rem; }
+.fissa select { width: 100%; min-height: 2.5rem; text-overflow: ellipsis; }
+
+/* Telefono in orizzontale: apertura su due colonne, compatta, a riempire la prima schermata;
+   il carosello arriva scorrendo. In fondo al file per prevalere sulle regole desktop. */
+@media (orientation: landscape) and (max-height: 32rem) and (min-width: 40rem) {
+  :root { --altezza-header: 3.5rem; }
+  .apertura {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1.5rem;
+    align-content: center;
+    min-height: calc(100svh - var(--altezza-header));
+    padding-block: 0.75rem;
+  }
+  .apertura h1 { font-size: 1.75rem; }
+  .apertura-testo { gap: 0.5rem; }
+  .apertura p { line-height: 1.45; font-size: var(--testo-s); }
+  .apertura .guida { font-size: var(--testo-m); }
+  .apertura-testo .pulsante { margin-top: 0.25rem; }
+  .apertura .sezioni { gap: 0.5rem; }
+  .apertura .sezioni a { min-height: 0; padding: 0.625rem 0.875rem; }
+  .apertura .sezioni .principale { min-height: 0; }
+  .apertura .sezioni .principale strong { font-size: var(--testo-l); }
+  .sezioni .principale::before { top: -11rem; right: -10rem; } /* riquadro basso: anelli più in angolo */
+  .apertura .sezioni span { font-size: var(--testo-xs); }
+  #carosello { margin-top: var(--spazio-3); }
+}

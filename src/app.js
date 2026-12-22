@@ -115,7 +115,21 @@ function iniziaContatti() {
   });
 }
 
-function compilaContatti({ telefono, email }) {
+/**
+ * Telefono ed email non compaiono in chiaro né nell'HTML né nel JSON:
+ * sono salvati in Base64 e al contrario, e vengono ricomposti solo qui.
+ * ponytail: offuscamento contro i bot che raccolgono indirizzi, non crittografia.
+ */
+const CONTATTI_CODIFICATI = {
+  telefono: "OTcwNyA1NTggMTUzIDkzKw==",
+  email: "bW9jLmxpYW1nQHRpLm96bmVyb2xpY2lyZWRlZg==",
+};
+
+const decodifica = (testo) => [...atob(testo)].reverse().join("");
+
+function compilaContatti() {
+  const telefono = decodifica(CONTATTI_CODIFICATI.telefono);
+  const email = decodifica(CONTATTI_CODIFICATI.email);
   const linkTelefono = document.querySelector("#contatto-telefono");
   const linkEmail = document.querySelector("#contatto-email");
   linkTelefono.href = `tel:${telefono.replaceAll(" ", "")}`;
@@ -134,22 +148,22 @@ function creaDiapositiva({ titolo, testo, collegamento, immagine }, indice, tota
     crea("div", { class: "testo" },
       crea("h3", {}, titolo),
       crea("p", {}, testo),
-      crea("a", { href: collegamento.url }, collegamento.testo)),
+      crea("a", { class: "pulsante estesa", href: collegamento.url, "aria-label": `Approfondisci ${titolo}` }, "Approfondisci")),
   );
 }
 
 /** Esperienze (da "evidenza"), progetti e attività, in ordine casuale a ogni visita. */
 function contenutiCarosello({ evidenza, progetti, attivita }) {
-  const daVoce = (pagina, testoLink) => ({ id, titolo, descrizione, immagine }) => ({
+  const daVoce = (pagina) => ({ id, titolo, descrizione, immagine }) => ({
     titolo,
     testo: descrizione,
-    collegamento: { testo: testoLink, url: `${pagina}?id=${id}` },
+    collegamento: { url: `${pagina}?id=${id}` },
     immagine,
   });
   const contenuti = [
     ...evidenza,
-    ...progetti.map(daVoce("progetto.html", "Scopri il progetto")),
-    ...attivita.map(daVoce("scheda-attivita.html", "Leggi dell'attività")),
+    ...progetti.map(daVoce("progetto.html")),
+    ...attivita.map(daVoce("scheda-attivita.html")),
   ];
   // Mescolamento di Fisher-Yates.
   for (let i = contenuti.length - 1; i > 0; i--) {
@@ -274,7 +288,7 @@ function creaCardProgetto(progetto) {
       crea("p", {}, descrizione),
       creaTag(tecnologie, "Tecnologie"),
       crea("div", { class: "azioni" },
-        crea("a", { class: "pulsante", href: `progetto.html?id=${id}`, "aria-label": `Approfondisci ${titolo}` }, "Approfondisci"),
+        crea("a", { class: "pulsante estesa", href: `progetto.html?id=${id}`, "aria-label": `Approfondisci ${titolo}` }, "Approfondisci"),
         creaLinkEsterno("GitHub", repo, "pulsante secondario"))));
 }
 
@@ -304,9 +318,48 @@ function iniziaProgetti(griglia, progetti) {
   };
 
   modulo.hidden = false;
+  iniziaBarraFiltri(modulo);
   modulo.addEventListener("change", aggiorna);
   modulo.addEventListener("submit", (evento) => evento.preventDefault());
   aggiorna();
+}
+
+/**
+ * Superata la barra dei filtri, basta risalire anche di poco perché ricompaia
+ * fissata sotto l'header; scendendo si nasconde di nuovo.
+ */
+function iniziaBarraFiltri(modulo) {
+  const posto = modulo.parentElement; // tiene lo spazio della barra quando diventa fissa
+  const header = document.querySelector(".header");
+  let ultimaY = scrollY;
+
+  const aggiorna = () => {
+    const y = scrollY;
+    const fineHeader = header.getBoundingClientRect().bottom;
+    const superata = posto.getBoundingClientRect().bottom < fineHeader;
+
+    if (!modulo.classList.contains("fissa") && superata) {
+      posto.style.height = `${posto.offsetHeight}px`; // niente salti nel contenuto
+      modulo.classList.add("fissa");
+    } else if (modulo.classList.contains("fissa") && !superata) {
+      modulo.classList.remove("fissa", "visibile");
+      posto.style.height = "";
+    }
+    if (modulo.classList.contains("fissa") && Math.abs(y - ultimaY) > 2) {
+      // Su = mostra, giù = nascondi. Chi sta usando la barra non se la vede sparire.
+      const inUso = modulo.contains(document.activeElement) && document.activeElement.tagName === "SELECT";
+      modulo.classList.toggle("visibile", y < ultimaY || inUso);
+    }
+    ultimaY = y;
+  };
+
+  addEventListener("scroll", aggiorna, { passive: true });
+  addEventListener("resize", () => {
+    // Il layout cambia: si rimisura da zero.
+    modulo.classList.remove("fissa", "visibile");
+    posto.style.height = "";
+    aggiorna();
+  });
 }
 
 /* ---------- Attività: card ---------- */
@@ -320,7 +373,7 @@ function creaCardAttivita({ id, titolo, periodo, luogo, descrizione, valori, imm
       crea("p", {}, descrizione),
       creaTag(valori, "Valori"),
       crea("div", { class: "azioni" },
-        crea("a", { class: "pulsante", href: `scheda-attivita.html?id=${id}`, "aria-label": `Approfondisci ${titolo}` }, "Approfondisci"))));
+        crea("a", { class: "pulsante estesa", href: `scheda-attivita.html?id=${id}`, "aria-label": `Approfondisci ${titolo}` }, "Approfondisci"))));
 }
 
 /* ---------- Pagina di dettaglio, comune a progetti e attività ---------- */
@@ -402,6 +455,7 @@ function iniziaSchedaAttivita(contenitore, elencoAttivita) {
 async function avvia() {
   iniziaTema();
   iniziaContatti();
+  compilaContatti(); // non dipende dal catalogo: funziona anche se il JSON non si carica
 
   const aree = {
     evidenza: document.querySelector("#carosello"),
@@ -413,7 +467,6 @@ async function avvia() {
 
   try {
     const catalogo = await caricaCatalogo();
-    compilaContatti(catalogo.contatti);
     if (aree.evidenza) iniziaCarosello(aree.evidenza, contenutiCarosello(catalogo));
     if (aree.progetti) iniziaProgetti(aree.progetti, catalogo.progetti);
     if (aree.progetto) iniziaProgetto(aree.progetto, catalogo.progetti);
