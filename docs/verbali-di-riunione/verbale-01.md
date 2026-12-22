@@ -98,8 +98,7 @@ pcto-lorenzo-federici/
 ├── docs/
 │   └── verbali-di-riunione/ verbali del progetto (questo file)
 ├── sitemap.xml              elenco delle pagine per i motori di ricerca
-├── README.md                descrizione breve e rimando ai verbali
-└── LICENSE                  licenza GNU GPL v3 del codice
+└── README.md                descrizione breve e rimando ai verbali
 ```
 
 Criteri usati per la struttura:
@@ -108,6 +107,5 @@ Criteri usati per la struttura:
 - **Codice separato per tipo**: lo stile in `css/` (diviso in variabili, impaginazione e componenti), la logica in `src/`, i contenuti in `data/`. Per cambiare un testo si tocca solo il JSON, per cambiare un colore solo `variables.css`.
 - **Materiale del sito in `resources/`**: immagini, curriculum e certificazioni sono raccolti in un'unica cartella, separati dal codice. Le foto sono divise in sottocartelle per sezione (progetti, attività, esperienze), così il nome del file basta a capire a cosa serve.
 - **Documentazione in `docs/`**: contiene solo i verbali, cioè il materiale che descrive il progetto e non viene mostrato nel sito.
-- **Licenza**: il codice è sotto GNU GPL v3, quindi chi lo riusa deve lasciarlo aperto con la stessa licenza; foto, testi e documenti personali ne restano esclusi.
 
 Header e footer sono scritti in ogni pagina, così la navigazione funziona anche se il JavaScript non parte.

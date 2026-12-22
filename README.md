@@ -16,9 +16,3 @@ python3 -m http.server 8000
 ```
 
 Poi apri <http://localhost:8000>. Serve un server perché il browser non legge `data/catalogo.json` da file locale.
-
-## Licenza
-
-Il codice (HTML, CSS, JavaScript) è rilasciato con licenza [GNU GPL v3](LICENSE).
-Testi, foto, curriculum e certificazioni in `resources/` sono personali e non rientrano nella licenza.
-I font in `fonts/` hanno la loro licenza OFL.
