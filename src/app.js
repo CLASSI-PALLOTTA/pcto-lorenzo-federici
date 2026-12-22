@@ -116,24 +116,19 @@ function iniziaContatti() {
 }
 
 /**
- * Telefono ed email non compaiono in chiaro né nell'HTML né nel JSON:
- * sono salvati in Base64 e al contrario, e vengono ricomposti solo qui.
+ * L'email non compare in chiaro né nell'HTML né nel JSON:
+ * è salvata in Base64 e al contrario, e viene ricomposta solo qui.
  * ponytail: offuscamento contro i bot che raccolgono indirizzi, non crittografia.
  */
 const CONTATTI_CODIFICATI = {
-  telefono: "OTcwNyA1NTggMTUzIDkzKw==",
   email: "bW9jLmxpYW1nQHRpLm96bmVyb2xpY2lyZWRlZg==",
 };
 
 const decodifica = (testo) => [...atob(testo)].reverse().join("");
 
 function compilaContatti() {
-  const telefono = decodifica(CONTATTI_CODIFICATI.telefono);
   const email = decodifica(CONTATTI_CODIFICATI.email);
-  const linkTelefono = document.querySelector("#contatto-telefono");
   const linkEmail = document.querySelector("#contatto-email");
-  linkTelefono.href = `tel:${telefono.replaceAll(" ", "")}`;
-  linkTelefono.querySelector("span").textContent = telefono;
   linkEmail.href = `mailto:${email}`;
   linkEmail.querySelector("span").textContent = email;
 }

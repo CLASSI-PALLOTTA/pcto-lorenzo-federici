@@ -57,7 +57,7 @@ Ogni progetto ha il link al codice su GitHub e, dove possibile, una versione da 
 
 ### Uso del JSON
 
-Progetti, attività e contenuti in evidenza stanno in un unico file, `data/catalogo.json`. Lo script `src/app.js` lo legge e costruisce card, filtri, carosello e schede di dettaglio. Telefono ed email invece sono scritti in `src/app.js`, codificati (Base64, al contrario) e ricomposti solo dallo script: così non compaiono in chiaro né nell'HTML né nel JSON.
+Progetti, attività e contenuti in evidenza stanno in un unico file, `data/catalogo.json`. Lo script `src/app.js` lo legge e costruisce card, filtri, carosello e schede di dettaglio. L'email invece è scritta in `src/app.js`, codificata (Base64, al contrario) e ricomposta solo dallo script: così non compare in chiaro né nell'HTML né nel JSON. Il numero di telefono non è pubblicato.
 
 Motivi della scelta:
 
