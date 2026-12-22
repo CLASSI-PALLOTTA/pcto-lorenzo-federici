@@ -1,7 +1,7 @@
 "use strict";
 
 const PERCORSO_CATALOGO = "data/catalogo.json";
-const INTERVALLO_CAROSELLO = 8000; // millisecondi
+const INTERVALLO_CAROSELLO = 30000; // millisecondi
 
 /* ---------- Funzioni di supporto ---------- */
 
@@ -21,7 +21,7 @@ function creaIcona(nome) {
   const uso = document.createElementNS(spazioSvg, "use");
   svg.setAttribute("class", "icona");
   svg.setAttribute("aria-hidden", "true");
-  uso.setAttribute("href", `img/icons.svg#${nome}`);
+  uso.setAttribute("href", `resources/img/icons.svg#${nome}`);
   svg.append(uso);
   return svg;
 }
@@ -357,7 +357,11 @@ function mostraDettaglio(contenitore, voce, { azioni, titoloElenco, elenco, etic
         crea("h2", {}, titoloElenco),
         crea("ul", { class: "elenco" }, ...elenco.map((punto) => crea("li", {}, punto))),
         // La galleria è facoltativa nel JSON.
-        ...(voce.galleria ?? []).map(creaMedia),
+        ...(voce.galleria ?? []).map((foto) => {
+          const img = creaMedia(foto);
+          img.classList.add("originale"); // galleria: proporzioni vere, niente ritaglio
+          return img;
+        }),
         ...creaApprofondimenti(voce.approfondimenti, "h3")),
       crea("aside", { "aria-label": etichettaScheda },
         crea("div", { class: "progetto-scheda" }, crea("dl", { class: "dati" }, ...righe)))));

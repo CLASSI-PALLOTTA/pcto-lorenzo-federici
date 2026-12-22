@@ -75,6 +75,7 @@
 }
 
 .media.quadra { aspect-ratio: 4 / 3; }
+.media.originale { aspect-ratio: auto; } /* proporzioni da width/height: nessun ritaglio */
 
 .segnaposto {
   display: grid;
@@ -94,8 +95,8 @@
   align-content: end;
   gap: 0.25rem;
   height: 100%;
-  min-height: 8.5rem;
-  padding: 1.25rem;
+  min-height: 6.5rem;
+  padding: 1rem 1.25rem;
   border-radius: var(--raggio);
   background: var(--superficie);
   color: var(--testo);
@@ -112,7 +113,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: 12.5rem;
+  min-height: 9.5rem;
   background: var(--bosco);
   color: var(--su-bosco);
 }

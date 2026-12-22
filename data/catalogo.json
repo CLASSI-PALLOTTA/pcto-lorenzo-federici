@@ -8,13 +8,13 @@
       "titolo": "FSL a i-LABS",
       "testo": "In un laboratorio tecnologico di Jesi ho sviluppato un gioco per browser, un gestionale web, una caccia al tesoro elettronica e un bot Telegram.",
       "collegamento": { "testo": "Leggi di i-LABS", "url": "esperienze.html#fsl" },
-      "immagine": { "src": "img/experiences/ilabs-laboratorio.webp", "alt": "Il laboratorio di i-LABS Industry, con postazioni di lavoro e macchinari", "etichetta": "", "larghezza": 1600, "altezza": 1000 }
+      "immagine": { "src": "resources/img/experiences/ilabs-laboratorio.webp", "alt": "Il laboratorio di i-LABS Industry, con postazioni di lavoro e macchinari", "etichetta": "", "larghezza": 1600, "altezza": 1000 }
     },
     {
       "titolo": "Erasmus a Dublino",
       "testo": "Con l'Erasmus ho affiancato i ragazzi dei campi estivi WhizzKids mentre imparavano HTML, CSS e Python. In inglese.",
       "collegamento": { "testo": "Leggi dell'Erasmus", "url": "esperienze.html#erasmus" },
-      "immagine": { "src": "img/experiences/dublino-centro.webp", "alt": "Una strada di Dublino con la torre dell'orologio in mattoni rossi", "etichetta": "", "larghezza": 1600, "altezza": 1000 }
+      "immagine": { "src": "resources/img/experiences/dublino-centro.webp", "alt": "Una strada di Dublino con la torre dell'orologio in mattoni rossi", "etichetta": "", "larghezza": 1600, "altezza": 1000 }
     }
   ],
   "progetti": [
@@ -28,10 +28,10 @@
       "tecnologie": ["Kotlin", "Jetpack Compose", "Android"],
       "repo": "https://github.com/DerefDev/roomtone",
       "link": { "testo": "Sito dell'app", "url": "https://derefdev.github.io/roomtone/" },
-      "immagine": { "src": "img/projects/roomtone-in-riproduzione.webp", "alt": "Roomtone mostra copertina, titolo, artista e album del brano in riproduzione", "etichetta": "", "larghezza": 1440, "altezza": 900 },
+      "immagine": { "src": "resources/img/projects/roomtone-in-riproduzione.webp", "alt": "Roomtone mostra copertina, titolo, artista e album del brano in riproduzione", "etichetta": "", "larghezza": 1440, "altezza": 900 },
       "galleria": [
-        { "src": "img/projects/roomtone-testo-canzone.webp", "alt": "Codice QR che porta al testo della canzone", "etichetta": "", "larghezza": 1440, "altezza": 900 },
-        { "src": "img/projects/roomtone-in-ascolto.webp", "alt": "Roomtone in attesa del prossimo brano", "etichetta": "", "larghezza": 1440, "altezza": 900 }
+        { "src": "resources/img/projects/roomtone-testo-canzone.webp", "alt": "Codice QR che porta al testo della canzone", "etichetta": "", "larghezza": 1600, "altezza": 738 },
+        { "src": "resources/img/projects/roomtone-in-ascolto.webp", "alt": "Roomtone in attesa del prossimo brano", "etichetta": "", "larghezza": 1600, "altezza": 738 }
       ],
       "introduzione": "I servizi di streaming segnano da soli su Last.fm quello che ascolti. Un giradischi no. Roomtone risolve il problema con un telefono Android lasciato vicino alle casse.",
       "funzioni": [
@@ -68,9 +68,9 @@
       "autori": "Lorenzo Federici e Giovanni Fabrizi",
       "tecnologie": ["TypeScript", "Next.js", "React", "Supabase", "PostgreSQL"],
       "repo": "https://github.com/DerefDev/gestionale",
-      "immagine": { "src": "img/projects/gestionale-finanza.webp", "alt": "Pagina Finanza con i grafici di entrate, uscite e andamento del saldo", "etichetta": "", "larghezza": 1440, "altezza": 900 },
+      "immagine": { "src": "resources/img/projects/gestionale-finanza.webp", "alt": "Pagina Finanza con i grafici di entrate, uscite e andamento del saldo", "etichetta": "", "larghezza": 1440, "altezza": 900 },
       "galleria": [
-        { "src": "img/projects/gestionale-abbonamenti.webp", "alt": "Pagina Abbonamenti con due abbonamenti e la data del prossimo addebito", "etichetta": "", "larghezza": 1440, "altezza": 900 }
+        { "src": "resources/img/projects/gestionale-abbonamenti.webp", "alt": "Pagina Abbonamenti con due abbonamenti e la data del prossimo addebito", "etichetta": "", "larghezza": 1440, "altezza": 900 }
       ],
       "introduzione": "Un'applicazione per la gestione delle finanze personali, sviluppata con Giovanni Fabrizi durante il secondo periodo di FSL a i-LABS. Funziona su computer e telefono e si può installare come un'app.",
       "funzioni": [
@@ -104,9 +104,9 @@
       "tecnologie": ["JavaScript", "HTML", "CSS", "Supabase"],
       "repo": "https://github.com/DerefDev/SgrunfRunner",
       "link": { "testo": "Gioca nel browser", "url": "https://derefdev.github.io/SgrunfRunner" },
-      "immagine": { "src": "img/projects/sgrunfrunner-fantasy.webp", "alt": "Modalità Fantasy: il cinghiale Sgrunf salta nel bosco mentre arriva un masso", "etichetta": "", "larghezza": 1440, "altezza": 900 },
+      "immagine": { "src": "resources/img/projects/sgrunfrunner-fantasy.webp", "alt": "Modalità Fantasy: il cinghiale Sgrunf salta nel bosco mentre arriva un masso", "etichetta": "", "larghezza": 1440, "altezza": 900 },
       "galleria": [
-        { "src": "img/projects/sgrunfrunner-cyberpunk.webp", "alt": "Modalità Cyberpunk: Sgrunf salta un barile in una città notturna", "etichetta": "", "larghezza": 1440, "altezza": 900 }
+        { "src": "resources/img/projects/sgrunfrunner-cyberpunk.webp", "alt": "Modalità Cyberpunk: Sgrunf salta un barile in una città notturna", "etichetta": "", "larghezza": 1440, "altezza": 900 }
       ],
       "introduzione": "Il personaggio corre da solo, il giocatore deve saltare gli ostacoli e resistere il più a lungo possibile. L'ho realizzato con Giovanni Fabrizi durante il primo periodo di FSL a i-LABS.",
       "funzioni": [
@@ -139,10 +139,10 @@
       "autori": "Lorenzo Federici e Giovanni Fabrizi",
       "tecnologie": ["C++", "ESP32", "ESP-NOW", "PlatformIO", "M5Unified"],
       "repo": "https://github.com/DerefDev/m5stick-espnow-decrypt",
-      "immagine": { "src": "img/projects/sarnano-quest-messaggio.webp", "alt": "Il display del bracciale mostra un messaggio decifrato a metà, con la barra del segnale a livello medio", "etichetta": "", "larghezza": 1440, "altezza": 900 },
+      "immagine": { "src": "resources/img/projects/sarnano-quest-messaggio.webp", "alt": "Il display del bracciale mostra un messaggio decifrato a metà, con la barra del segnale a livello medio", "etichetta": "", "larghezza": 1440, "altezza": 900 },
       "galleria": [
-        { "src": "img/projects/sarnano-quest-bomba.webp", "alt": "Missione della bomba: il bracciale segnala pericolo e la vita scende all'81%", "etichetta": "", "larghezza": 1440, "altezza": 900 },
-        { "src": "img/projects/sarnano-quest-codice.webp", "alt": "Missione della bomba: inserimento del codice di disinnesco a quattro cifre", "etichetta": "", "larghezza": 1440, "altezza": 900 }
+        { "src": "resources/img/projects/sarnano-quest-bomba.webp", "alt": "Missione della bomba: il bracciale segnala pericolo e la vita scende all'81%", "etichetta": "", "larghezza": 1440, "altezza": 900 },
+        { "src": "resources/img/projects/sarnano-quest-codice.webp", "alt": "Missione della bomba: inserimento del codice di disinnesco a quattro cifre", "etichetta": "", "larghezza": 1440, "altezza": 900 }
       ],
       "introduzione": "Una caccia al tesoro elettronica pensata per Sarnano Comix. Ogni giocatore indossa un bracciale M5StickC che ascolta i segnali radio degli stand: più si avvicina, più la missione va avanti. L'ho sviluppato con Giovanni Fabrizi durante l'FSL a i-LABS.",
       "funzioni": [
@@ -183,7 +183,7 @@
       "autori": "Lorenzo Federici e Giovanni Fabrizi",
       "tecnologie": ["Python", "python-telegram-bot", "pandas", "Telegram Bot API"],
       "repo": "https://github.com/DerefDev/ilabs-ultron-bot",
-      "immagine": { "src": "img/projects/ultron-bot-stato.webp", "alt": "Chat Telegram con il bot: il comando /stato mostra, per ogni mansione, chi resta nel giro e l'ultimo estratto", "etichetta": "", "larghezza": 833, "altezza": 521 },
+      "immagine": { "src": "resources/img/projects/ultron-bot-stato.webp", "alt": "Chat Telegram con il bot: il comando /stato mostra, per ogni mansione, chi resta nel giro e l'ultimo estratto", "etichetta": "", "larghezza": 833, "altezza": 521 },
       "introduzione": "Chi porta fuori la spazzatura oggi? Chi controlla la posta? Con Giovanni Fabrizi, durante l'FSL a i-LABS, ho realizzato un bot Telegram che risponde ogni pomeriggio a queste domande, estraendo a rotazione chi si occupa di ogni mansione d'ufficio. Oggi i dipendenti di i-LABS Industry lo usano per dividersi le mansioni.",
       "funzioni": [
         "Ogni pomeriggio estrae chi si occupa di spazzatura, posta, sala riunioni, carta igienica e acqua.",
@@ -227,7 +227,7 @@
       "autori": "Lorenzo Federici e Michele Animobono",
       "tecnologie": ["C#", "Windows Forms"],
       "repo": "https://github.com/DerefDev/CheeseChase",
-      "immagine": { "src": "img/projects/cheesechase-cliente.webp", "alt": "Un cliente ordina un panino con carne e formaggio davanti al bancone del food truck", "etichetta": "", "larghezza": 1443, "altezza": 857 },
+      "immagine": { "src": "resources/img/projects/cheesechase-cliente.webp", "alt": "Un cliente ordina un panino con carne e formaggio davanti al bancone del food truck", "etichetta": "", "larghezza": 1443, "altezza": 857 },
       "introduzione": "Il gioco dell'anno della 3AM, sviluppato in coppia con Michele Animobono. Il giocatore gestisce un food truck e cerca di guadagnare il più possibile prima di finire le vite.",
       "funzioni": [
         "Ordini casuali, da comporre con gli ingredienti giusti.",
@@ -256,7 +256,7 @@
       "luogo": "Gruppo scout Jesi 6",
       "descrizione": "Un percorso di crescita personale e di comunità, in cui imparo a conoscermi, a impegnarmi e a mettermi al servizio degli altri.",
       "valori": ["Consapevolezza", "Comunità", "Impegno", "Servizio"],
-      "immagine": { "src": "img/activities/scout.webp", "alt": "Un gruppo di scout con gli zaini cammina su un sentiero nel bosco", "etichetta": "", "larghezza": 1600, "altezza": 1000 },
+      "immagine": { "src": "resources/img/activities/scout.webp", "alt": "Un gruppo di scout con gli zaini cammina su un sentiero nel bosco", "etichetta": "", "larghezza": 1600, "altezza": 1000 },
       "link": [
         { "testo": "Instagram del clan", "url": "https://www.instagram.com/clan_jesi6" }
       ],
@@ -314,7 +314,7 @@
       "luogo": "Piscina comunale Grazia Bocchini, Jesi",
       "descrizione": "Ogni sabato pomeriggio ho affiancato in piscina persone con disabilità intellettive e relazionali.",
       "valori": ["Ascolto", "Pazienza", "Adattabilità", "Inclusione"],
-      "immagine": { "src": "img/activities/piscina.webp", "alt": "La vasca della piscina comunale Grazia Bocchini di Jesi", "etichetta": "", "larghezza": 1600, "altezza": 1000 },
+      "immagine": { "src": "resources/img/activities/piscina.webp", "alt": "La vasca della piscina comunale Grazia Bocchini di Jesi", "etichetta": "", "larghezza": 1600, "altezza": 1000 },
       "introduzione": "Per nove mesi ho fatto volontariato in un'attività sportiva per persone con disabilità intellettive e relazionali. Il nuoto era il punto di partenza, ma contava soprattutto che ognuno si sentisse accolto.",
       "punti": [
         "Affiancavo i partecipanti negli esercizi e li aiutavo a sentirsi coinvolti.",
@@ -368,7 +368,7 @@
       "luogo": "Aurora Jesi",
       "descrizione": "Ho giocato per circa dieci anni nelle giovanili dell'Aurora Jesi, crescendo insieme alla squadra.",
       "valori": ["Squadra", "Costanza", "Fiducia"],
-      "immagine": { "src": "img/activities/calcio.webp", "alt": "Le squadre allineate a centrocampo prima di una partita", "etichetta": "", "larghezza": 1440, "altezza": 900 },
+      "immagine": { "src": "resources/img/activities/calcio.webp", "alt": "Le squadre allineate a centrocampo prima di una partita", "etichetta": "", "larghezza": 1440, "altezza": 900 },
       "link": [
         { "testo": "Instagram dell'Aurora Calcio", "url": "https://www.instagram.com/asd_auroracalcio1955" }
       ],
@@ -417,10 +417,11 @@
       "luogo": "Orange, Pallacanestro Jesi New Baskin",
       "descrizione": "Uno sport di squadra ispirato alla pallacanestro, in cui persone con abilità diverse giocano insieme.",
       "valori": ["Inclusione", "Collaborazione", "Mettersi in gioco"],
-      "immagine": { "src": "img/activities/baskin.webp", "alt": "Foto di gruppo della squadra di Baskin in palestra, con i cappelli di Babbo Natale", "etichetta": "", "larghezza": 1600, "altezza": 1000 },
+      "immagine": { "src": "resources/img/activities/baskin.webp", "alt": "Foto di gruppo della squadra di Baskin in palestra, con i cappelli di Babbo Natale", "etichetta": "", "larghezza": 1600, "altezza": 1000 },
       "link": [
         { "testo": "Instagram degli Orange", "url": "https://www.instagram.com/orange.juice_baskin" },
-        { "testo": "Instagram della società", "url": "https://www.instagram.com/pjnewbaskin" }
+        { "testo": "Instagram della società", "url": "https://www.instagram.com/pjnewbaskin" },
+        { "testo": "EISI Baskin", "url": "https://www.baskin.it" }
       ],
       "introduzione": "Ho iniziato nel 2026, dopo gli anni di calcio, perché volevo tornare a far parte di una squadra. Ho trovato uno sport che conoscevo poco e un modo diverso di giocare.",
       "punti": [

@@ -67,20 +67,47 @@ Motivi della scelta:
 
 Il prezzo è che il sito va aperto da un server (`python3 -m http.server 8000`) e non con un doppio clic, perché il browser blocca la lettura del JSON da file locale.
 
-### Struttura dei file
+### Struttura del repository su GitHub
+
+Il codice sta nel repository `CLASSI-PALLOTTA/pcto-lorenzo-federici` ed è pubblicato con GitHub Pages: ogni push sul ramo `main` aggiorna il sito, senza passaggi di build. Il link al repository è anche nel footer di ogni pagina ("Codice del sito").
+
+I file sono divisi per ruolo, così si capisce subito dove mettere le mani:
 
 ```
-index.html, chi-sono.html, esperienze.html,
-progetti.html, attivita.html       pagine del sito
-progetto.html, scheda-attivita.html modelli per i dettagli
-css/variables.css                   font, colori dei temi, misure
-css/layout.css                      header, footer, griglie
-css/components.css                  pulsanti, card, carosello, filtri
-data/catalogo.json                  contenuti di progetti e attività
-src/app.js                          caricamento dati, card, filtri, tema
-img/                                foto (progetti, attività, esperienze) e icone
-fonts/                              font con licenza OFL
-docs/                               curriculum, certificazioni, verbali
+pcto-lorenzo-federici/
+├── index.html               Home: presentazione, sezioni, carosello
+├── chi-sono.html            descrizione personale e certificazioni
+├── esperienze.html          FSL a i-LABS ed Erasmus a Dublino
+├── progetti.html            elenco dei progetti con i filtri
+├── attivita.html            elenco delle attività extrascolastiche
+├── progetto.html            modello di dettaglio (?id=...) per i progetti
+├── scheda-attivita.html     modello di dettaglio (?id=...) per le attività
+├── css/
+│   ├── variables.css        font, colori dei due temi, misure, spaziature
+│   ├── layout.css           base, header, footer, griglie delle pagine
+│   └── components.css       pulsanti, card, carosello, filtri, immagini
+├── src/
+│   └── app.js               legge il JSON e crea card, filtri, carosello, dettagli, tema
+├── data/
+│   └── catalogo.json        contenuti: progetti, attività, in evidenza, contatti
+├── resources/
+│   ├── img/                 foto (projects, activities, experiences), favicon, icone
+│   ├── cv/                  curriculum in PDF
+│   └── certificazioni/      certificati di inglese (B2) e francese (A2)
+├── fonts/                   DM Sans e IBM Plex Mono, con licenza OFL
+├── docs/
+│   └── verbali-di-riunione/ verbali del progetto (questo file)
+├── sitemap.xml              elenco delle pagine per i motori di ricerca
+├── README.md                descrizione breve e rimando ai verbali
+└── LICENSE                  licenza GNU GPL v3 del codice
 ```
+
+Criteri usati per la struttura:
+
+- **Pagine nella radice**: gli indirizzi restano corti (`.../progetti.html`) e tutti i percorsi relativi partono dallo stesso punto.
+- **Codice separato per tipo**: lo stile in `css/` (diviso in variabili, impaginazione e componenti), la logica in `src/`, i contenuti in `data/`. Per cambiare un testo si tocca solo il JSON, per cambiare un colore solo `variables.css`.
+- **Materiale del sito in `resources/`**: immagini, curriculum e certificazioni sono raccolti in un'unica cartella, separati dal codice. Le foto sono divise in sottocartelle per sezione (progetti, attività, esperienze), così il nome del file basta a capire a cosa serve.
+- **Documentazione in `docs/`**: contiene solo i verbali, cioè il materiale che descrive il progetto e non viene mostrato nel sito.
+- **Licenza**: il codice è sotto GNU GPL v3, quindi chi lo riusa deve lasciarlo aperto con la stessa licenza; foto, testi e documenti personali ne restano esclusi.
 
 Header e footer sono scritti in ogni pagina, così la navigazione funziona anche se il JavaScript non parte.
